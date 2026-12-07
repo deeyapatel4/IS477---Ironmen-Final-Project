@@ -16,7 +16,7 @@
 
 | Person | Name | Assigned Sections |
 |---|---|---|
-| Person 1 | __________ | Summary, Data Cleaning |
+| Person 1 | Jodi Domingo | Summary, Data Cleaning |
 | Person 2 | __________ | Data Profile, Reproducing |
 | Person 3 | __________ | Data Quality, Data Integration |
 | Person 4 | __________ | Findings, Future Work |
@@ -30,9 +30,23 @@ How has the representation of artists and artwork classifications changed across
 
 ## Summary
 
-**Person 1 | Name: __________**
+**Person 1 | Name: Jodi Domingo**
 
-[Insert completed Summary]
+Art museums preserve important cultural and historical information through their collections and exhibitions. However, understanding how artwork and artist representation changes over time requires connecting information from multiple datasets. This project examines the representation of artists and artwork categories across documented exhibitions at the Art Institute of Chicago. Our research question focuses on how this representation has changed over time. The project also demonstrates how data acquisition, quality assessment, cleaning, integration, and documentation can transform disconnected records into a usable dataset for analysis.
+
+We obtained three complementary datasets from the Art Institute of Chicago's public Application Programming Interface (API): artworks, agents, and exhibitions. The artworks dataset contains information about artwork titles, creation dates, classifications, styles, and associated artists. The agents dataset provides information about artists and other entities associated with artworks, including names, birth years, death years, and agent types. The exhibitions dataset contains exhibition titles, dates, and associated artwork identifiers. Connecting these datasets allows us to examine artwork and artist representation within documented exhibitions.
+
+Our initial acquisition strategy independently collected 200 records from each dataset. However, the initial quality assessment and integration attempts revealed that the datasets had limited overlap. Of the 200 exhibitions, 157 did not contain artwork identifiers, and only three exhibitions could be successfully connected across all three datasets. This demonstrated that collecting individual datasets was not sufficient without considering the relationships between their records.
+
+To address this problem, we developed a linked acquisition strategy. We first collected 1,000 exhibition records and used their artwork identifiers to retrieve the corresponding artworks. We then retrieved agents associated with those artworks. An additional acquisition step recovered 74 missing secondary artist records. The final collection contained 1,000 exhibitions, 6,152 artworks, and 1,552 agents.
+
+We evaluated the datasets for accuracy, completeness, timeliness, and consistency before and after integration. Cleaning operations included standardizing identifiers, selecting relevant variables, converting identifier lists into consistent formats, standardizing dates, and preserving missing information. Because approximately 65% of artworks lacked style information, we used the museum's existing broad artwork types as the primary analytical categories while retaining the original classification and style fields.
+
+The final integration produced 6,687 relationship rows, of which 6,312 successfully connected exhibition, artwork, and agent information. This represents a fully matched relationship rate of 94.39%. The historical artwork analysis included 6,433 exhibition-artwork relationships across 179 exhibitions with matched artworks. Prints, photographs, and drawings and watercolors collectively accounted for approximately 69.55% of these relationships. Comparisons across decades also revealed a decreasing proportion of prints and an increasing proportion of photographs within the documented records.
+
+Despite these findings, important limitations remain. Approximately 82% of collected exhibitions lacked artwork identifiers, and the availability of exhibition information varied considerably across decades. Therefore, the results describe the documented subset of exhibitions rather than the museum's complete exhibition history.
+
+The project emphasizes transparency and reproducibility through preserved source datasets, SHA-256 checksums, documented Python scripts, machine-readable metadata, a comprehensive data dictionary, and an automated workflow. These resources allow other researchers to understand the decisions made throughout the project and reproduce the results using the same preserved data. Overall, the project demonstrates the importance of evaluating data quality, addressing integration challenges, and communicating limitations when using historical museum records for research.
 
 ---
 
@@ -56,7 +70,115 @@ How has the representation of artists and artwork classifications changed across
 
 **Person 1 | Name: __________**
 
-[Insert completed Data Cleaning]
+The data cleaning process was designed to address issues identified during the data quality assessments and prepare the three datasets for successful integration. The main objectives were to improve consistency, standardize relevant variables, preserve important source information, and ensure that all cleaning operations could be reproduced. The cleaning process was implemented using Python and the pandas library.
+
+### Variable Selection and Data Organization
+
+The original API responses contained numerous variables, including administrative metadata, descriptive text, image-related information, and other fields that were not directly relevant to our research question.
+
+The expanded artworks dataset contained 108 columns, the original expanded agents dataset contained 24 columns, and the exhibitions dataset contained 27 columns.
+
+We selected variables that were relevant to artwork representation, artist information, exhibition dates, data integration, and source documentation. This reduced the amount of unnecessary information while making the datasets easier to understand and analyze.
+
+The final cleaned datasets had the following dimensions:
+
+| Dataset | Records | Columns |
+|---|---:|---:|
+| Artworks | 6,152 | 19 |
+| Agents | 1,552 | 10 |
+| Exhibitions | 1,000 | 17 |
+
+No source records were removed during cleaning. The original datasets were preserved separately so that researchers could access information that was not included in the cleaned datasets.
+
+### Identifier and Data Type Standardization
+
+The datasets were connected using unique identifiers provided by the museum. Therefore, consistent identifier formats were necessary for successful integration.
+
+Relevant identifiers were standardized using nullable integer data types. This allowed identifiers to be compared consistently across datasets while preserving missing values.
+
+Relevant year fields, including artwork creation years and agent birth and death years, were also standardized using nullable integer data types.
+
+Text fields were standardized by removing unnecessary surrounding whitespace where applicable. These operations improved consistency without changing the original meaning of the records.
+
+### Standardization of Identifier Lists
+
+The exhibition and artwork datasets contained fields that stored multiple identifiers within individual records. For example, an exhibition could contain several artwork identifiers, while an artwork could be associated with multiple artists.
+
+These identifier lists were converted into consistent JSON arrays so that they could be interpreted and expanded during integration.
+
+An important issue identified during the quality assessment was that missing relationships were sometimes represented by empty lists rather than ordinary null values. Standard missing-value checks did not always identify these records.
+
+To address this issue, additional variables were created to indicate whether records contained valid artwork or artist references. Variables were also created to record the number of identifiers associated with each record.
+
+The cleaning results showed that 820 exhibitions lacked artwork references, 368 artworks lacked artist references, and 160 artworks contained multiple artist identifiers.
+
+Identifying these relationships before integration helped ensure that missing information and multiple associations were handled appropriately.
+
+### Artwork Classification Standardization
+
+The original artworks dataset contained multiple fields describing artwork classifications and artistic styles. However, these fields differed in their level of detail and completeness.
+
+The classification field contained 235 distinct nonmissing labels, while the style field contained 149 distinct nonmissing labels. Additionally, 3,978 artworks lacked style information, representing approximately 64.66% of the expanded artworks dataset.
+
+Using artistic styles as the primary analytical variable would therefore have excluded a substantial portion of the collected records.
+
+Instead, we used the museum's existing `artwork_type_title` field to create a standardized analytical variable called `artwork_category`.
+
+Examples of these broad categories include:
+
+- Print
+- Photograph
+- Drawing and Watercolor
+- Textile
+- Painting
+- Sculpture
+
+Only one artwork lacked a broad artwork category. This record was assigned the category Unknown rather than being given an unsupported classification.
+
+The original classification and style fields were retained to preserve the museum's terminology and support future research.
+
+This approach provided a more complete and consistent basis for comparing artwork representation across exhibitions. However, it does not represent a comprehensive standardization of artistic styles.
+
+### Date Standardization
+
+Exhibition dates were standardized into consistent calendar date formats using the museum's local time zone. The original date values were retained to preserve source information.
+
+Additional variables were created to identify exhibition years and decades. These variables supported comparisons of artwork and artist representation across historical periods.
+
+The cleaning process identified eight exhibitions with missing or invalid start dates and seven exhibitions with start dates after December 7, 2026.
+
+Indicators were created to identify these records. They remained in the cleaned dataset but were excluded from the historical analysis when appropriate.
+
+### Supplemental Agent Records
+
+The initial linked acquisition retrieved 1,478 agent records. During integration, additional artist identifiers were identified that did not have corresponding agent records.
+
+A supplemental acquisition recovered 74 additional agents. These records were assessed separately before being combined with the original expanded agents dataset.
+
+The final cleaned agents dataset contained 1,552 records, including 1,419 agents categorized as individuals.
+
+Missing biographical information was preserved. A total of 279 agents lacked birth years, while 533 lacked death years.
+
+An additional indicator was created to distinguish individual agents from other agent types, allowing the biographical analysis to focus on individual artists with known birth years.
+
+### Cleaning Outcomes and Reproducibility
+
+The cleaning process produced standardized datasets suitable for integration while preserving important source information.
+
+All cleaning operations were implemented programmatically rather than through manual spreadsheet modifications. This allows other researchers to repeat the same transformations using the preserved source datasets.
+
+The cleaned datasets are stored in the `data/cleaned/` directory. The cleaning script, inspection results, cleaning report, and data dictionary provide documentation of the transformations and resulting variables.
+
+### Supporting Files
+
+- [Cleaning Inspection Script](inspect_cleaning.py)
+- [Cleaning Inspection Results](cleaning_inspection_results.txt)
+- [Data Cleaning Script](clean_data.py)
+- [Data Cleaning Results](results/cleaning_results.txt)
+- [Data Dictionary](data_dictionary.md)
+- [Cleaned Artworks Dataset](data/cleaned/artworks.csv)
+- [Cleaned Agents Dataset](data/cleaned/agents.csv)
+- [Cleaned Exhibitions Dataset](data/cleaned/exhibitions.csv)
 
 ---
 
@@ -138,9 +260,9 @@ How has the representation of artists and artwork classifications changed across
 
 ### Data Cleaning and Classification Challenges
 
-**Person 1 | Name: __________**
+**Person 1 | Name: Jodi Domingo**
 
-[Insert completed writing]
+One of the main challenges was determining how to standardize artwork information when the original classification and style fields contained numerous distinct labels and substantial missing information. Approximately 65% of artworks lacked style information, making a comprehensive style-based analysis difficult. Rather than assigning unsupported classifications, we used the museum's existing broad artwork types as the primary analytical categories. The original classification and style fields were preserved for transparency and future research. Another challenge involved standardizing identifier lists and distinguishing empty lists from ordinary missing values. These operations were necessary because exhibitions and artworks could contain multiple associated identifiers. Addressing these issues required balancing analytical usability with the preservation of original source information and ensuring that all cleaning decisions could be documented and reproduced.
 
 ### Data Acquisition and Reproducibility Challenges
 
@@ -176,17 +298,22 @@ How has the representation of artists and artwork classifications changed across
 
 **Name:** __________
 
-**Technical and Project Contributions:**
+**Project Responsibilities and Contributions:**
 
-[Insert individual contributions]
+- Collected and organized the original and expanded datasets from the Art Institute of Chicago API.
+- Developed the linked data acquisition strategy to improve overlap between datasets.
+- Implemented data cleaning and standardization procedures for the artworks, agents, and exhibitions datasets.
+- Addressed inconsistent identifier formats, missing relationships, and artwork classification challenges.
+- Organized the final report template and coordinated the distribution of writing responsibilities.
+- Contributed to the project plan, status report, and final project documentation.
 
-**Final Report Contributions:** Summary, Data Cleaning, Challenges, and final report review.
+**Final Report Contributions:** Summary, Data Cleaning, Data Cleaning and Classification Challenges, and final report review.
 
 ### Person 2
 
 **Name:** __________
 
-**Technical and Project Contributions:**
+**Project Responsibilities and Contributions:**
 
 [Insert individual contributions]
 
@@ -196,7 +323,7 @@ How has the representation of artists and artwork classifications changed across
 
 **Name:** __________
 
-**Technical and Project Contributions:**
+**Project Responsibilities and Contributions:**
 
 [Insert individual contributions]
 
@@ -206,7 +333,7 @@ How has the representation of artists and artwork classifications changed across
 
 **Name:** __________
 
-**Technical and Project Contributions:**
+**Project Responsibilities and Contributions:**
 
 [Insert individual contributions]
 
