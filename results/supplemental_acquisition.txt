@@ -1,0 +1,17 @@
+===== SUPPLEMENTAL AGENT ACQUISITION =====
+Original agents: 1478
+Missing agent IDs requested: 74
+Requested 50 IDs; received 50 records
+Requested 24 IDs; received 24 records
+
+===== ACQUISITION RESULTS =====
+Requested agents: 74
+Successfully retrieved: 74
+Unresolved IDs: 0
+Potential combined agents: 1552
+Recovery rate: 100.00%
+Unresolved artist IDs: []
+
+Original datasets preserved.
+Supplemental data saved to data/supplemental/
+Supplemental acquisition complete.
