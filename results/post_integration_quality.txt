@@ -16,20 +16,20 @@ Integrated artist dataset:
 exhibition_year: 0 missing (0.00%)
 artwork_title: 0 missing (0.00%)
 artist_id: 375 missing (5.61%)
-agent_name: 562 missing (8.40%)
-agent_type_title: 576 missing (8.61%)
-birth_date: 1635 missing (24.45%)
-death_date: 2476 missing (37.03%)
+agent_name: 375 missing (5.61%)
+agent_type_title: 389 missing (5.82%)
+birth_date: 1596 missing (23.87%)
+death_date: 2438 missing (36.46%)
 
 Fully matched dataset:
-classification_title: 193 missing (3.15%)
-style_title: 3980 missing (64.98%)
+classification_title: 193 missing (3.06%)
+style_title: 4040 missing (64.01%)
 agent_name: 0 missing (0.00%)
-birth_date: 1073 missing (17.52%)
-death_date: 1914 missing (31.25%)
+birth_date: 1221 missing (19.34%)
+death_date: 2063 missing (32.68%)
 
-Fully matched rows: 6125 of 6687
-Fully matched row rate: 91.60%
+Fully matched rows: 6312 of 6687
+Fully matched row rate: 94.39%
 Fully matched exhibition coverage: 17.60%
 Fully matched artwork coverage: 94.02%
 
@@ -126,7 +126,7 @@ Missing or invalid: 0
 
 agent_source_updated_at
 Earliest: 1976-09-02 16:20:00+00:00
-Latest: 2026-12-04 15:51:14+00:00
+Latest: 2026-12-04 19:37:37+00:00
 Missing or invalid: 0
 
 agent_updated_at
@@ -136,25 +136,25 @@ Missing or invalid: 0
 
 agent_timestamp
 Earliest: 2026-12-07 21:23:26+00:00
-Latest: 2026-12-07 21:23:47+00:00
+Latest: 2026-12-07 21:54:19+00:00
 Missing or invalid: 0
 
 Future-dated exhibitions in integrated data: 1
 Exhibitions with missing start dates in integrated data: 0
 
 ===== UNMATCHED ARTIST INVESTIGATION =====
-Unmatched artist relationship rows: 187
-Unique unmatched artist IDs: 74
-Unique artworks affected: 114
-Unique exhibitions affected: 20
+Unmatched artist relationship rows: 0
+Unique unmatched artist IDs: 0
+Unique artworks affected: 0
+Unique exhibitions affected: 0
 
 Missing artist IDs:
-[np.int64(2), np.int64(1152), np.int64(5442), np.int64(5853), np.int64(12632), np.int64(16480), np.int64(16985), np.int64(19541), np.int64(19723), np.int64(21798), np.int64(31459), np.int64(31577), np.int64(32990), np.int64(33386), np.int64(33632), np.int64(35298), np.int64(35471), np.int64(35605), np.int64(36068), np.int64(36344), np.int64(40490), np.int64(40507), np.int64(43017), np.int64(44847), np.int64(47383), np.int64(47467), np.int64(47480), np.int64(47503), np.int64(47618), np.int64(47800), np.int64(60146), np.int64(62805), np.int64(64456), np.int64(73553), np.int64(74657), np.int64(74659), np.int64(75031), np.int64(75231), np.int64(75233), np.int64(78907), np.int64(84027), np.int64(84221), np.int64(86315), np.int64(86803), np.int64(87155), np.int64(87157), np.int64(87221), np.int64(100920), np.int64(106006), np.int64(106612), np.int64(108778), np.int64(108781), np.int64(108787), np.int64(109106), np.int64(109107), np.int64(109186), np.int64(109188), np.int64(109192), np.int64(109221), np.int64(109232), np.int64(113107), np.int64(113576), np.int64(113888), np.int64(114115), np.int64(115110), np.int64(115646), np.int64(116308), np.int64(116888), np.int64(117360), np.int64(117772), np.int64(118384), np.int64(118414), np.int64(118415), np.int64(118890)]
+[]
 
 ===== HISTORICAL ANALYSIS ELIGIBILITY =====
 Eligible historical exhibition-artwork rows: 6433
 Eligible historical exhibitions: 179
-Eligible historical artist relationship rows: 6122
-Unique individual artists with known birth years: 1239
+Eligible historical artist relationship rows: 6309
+Unique individual artists with known birth years: 1266
 
 Post-integration quality assessment complete.

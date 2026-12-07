@@ -15,10 +15,40 @@ results_folder.mkdir(exist_ok=True)
 # Fixed collection date for reproducibility
 collection_date = pd.Timestamp("2026-12-07").date()
 
+
 # Load raw datasets
 artworks = pd.read_csv(input_folder / "artworks.csv")
-agents = pd.read_csv(input_folder / "agents.csv")
 exhibitions = pd.read_csv(input_folder / "exhibitions.csv")
+
+# Load original and supplemental agent records
+original_agents = pd.read_csv(input_folder / "agents.csv")
+
+supplemental_agents = pd.read_csv(
+    "data/supplemental/agents.csv"
+)
+
+# Verify that agent identifiers do not overlap
+assert original_agents["id"].is_unique
+assert supplemental_agents["id"].is_unique
+assert original_agents["id"].notna().all()
+assert supplemental_agents["id"].notna().all()
+
+assert not set(original_agents["id"]).intersection(
+    set(supplemental_agents["id"])
+)
+
+# Combine original and supplemental agents
+agents = pd.concat(
+    [original_agents, supplemental_agents],
+    ignore_index=True
+)
+
+assert agents["id"].is_unique
+
+assert len(agents) == (
+    len(original_agents) + len(supplemental_agents)
+)
+
 
 report = []
 
@@ -163,7 +193,10 @@ artworks.to_csv(
 # ==========================================
 
 log("\n===== AGENT CLEANING =====")
-log(f"Original rows: {len(agents)}")
+
+log(f"Original agent records: {len(original_agents)}")
+log(f"Supplemental agent records: {len(supplemental_agents)}")
+log(f"Combined agent records: {len(agents)}")
 
 agent_columns = [
     "id",

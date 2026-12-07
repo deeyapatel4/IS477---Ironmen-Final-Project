@@ -9,12 +9,14 @@ Artworks with multiple artists: 160
 Artworks without artist references: 368
 
 ===== AGENT CLEANING =====
-Original rows: 1478
-Cleaned rows: 1478
+Original agent records: 1478
+Supplemental agent records: 74
+Combined agent records: 1552
+Cleaned rows: 1552
 Cleaned columns: 10
-Individual agents: 1378
-Missing birth years: 232
-Missing death years: 485
+Individual agents: 1419
+Missing birth years: 279
+Missing death years: 533
 
 ===== EXHIBITION CLEANING =====
 Original rows: 1000
@@ -27,7 +29,7 @@ Exhibitions with artwork references: 180
 
 ===== CLEANING SUMMARY =====
 Final artwork records: 6152
-Final agent records: 1478
+Final agent records: 1552
 Final exhibition records: 1000
 Original datasets preserved.
 No source records removed.
