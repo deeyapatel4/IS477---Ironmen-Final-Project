@@ -1,0 +1,111 @@
+dataset,record_id,field,local_value,source_value,match,source_url
+Artworks,74106,id,74106,74106,True,https://api.artic.edu/api/v1/artworks/74106
+Artworks,74106,title,"Portrait of a Mother and Her Son (Probably Jane, Duchess of Gordon, and her Son George, First Marquess of Huntley)","Portrait of a Mother and Her Son (Probably Jane, Duchess of Gordon, and her Son George, First Marquess of Huntley)",True,https://api.artic.edu/api/v1/artworks/74106
+Artworks,74106,artist_id,36432,36432,True,https://api.artic.edu/api/v1/artworks/74106
+Artworks,74106,artist_ids,[36432],[36432],True,https://api.artic.edu/api/v1/artworks/74106
+Artworks,74106,date_start,1773,1773,True,https://api.artic.edu/api/v1/artworks/74106
+Artworks,74106,date_end,1783,1783,True,https://api.artic.edu/api/v1/artworks/74106
+Artworks,74106,artwork_type_title,Drawing and Watercolor,Drawing and Watercolor,True,https://api.artic.edu/api/v1/artworks/74106
+Artworks,41010,id,41010,41010,True,https://api.artic.edu/api/v1/artworks/41010
+Artworks,41010,title,Girl in Plumed Hat (Mlle Antoinette),Girl in Plumed Hat (Mlle Antoinette),True,https://api.artic.edu/api/v1/artworks/41010
+Artworks,41010,artist_id,35670,35670,True,https://api.artic.edu/api/v1/artworks/41010
+Artworks,41010,artist_ids,[35670],[35670],True,https://api.artic.edu/api/v1/artworks/41010
+Artworks,41010,date_start,1919,1919,True,https://api.artic.edu/api/v1/artworks/41010
+Artworks,41010,date_end,1919,1919,True,https://api.artic.edu/api/v1/artworks/41010
+Artworks,41010,artwork_type_title,Drawing and Watercolor,Drawing and Watercolor,True,https://api.artic.edu/api/v1/artworks/41010
+Artworks,141892,id,141892,141892,True,https://api.artic.edu/api/v1/artworks/141892
+Artworks,141892,title,"“- Enough, enough, it's much too tight!! - But not at all, Monsieur, this fabric suits you like a glove!”, plate 5 from Coquetterie","“- Enough, enough, it's much too tight!! - But not at all, Monsieur, this fabric suits you like a glove!”, plate 5 from Coquetterie",True,https://api.artic.edu/api/v1/artworks/141892
+Artworks,141892,artist_id,40517,40517,True,https://api.artic.edu/api/v1/artworks/141892
+Artworks,141892,artist_ids,[40517],[40517],True,https://api.artic.edu/api/v1/artworks/141892
+Artworks,141892,date_start,1839,1839,True,https://api.artic.edu/api/v1/artworks/141892
+Artworks,141892,date_end,1839,1839,True,https://api.artic.edu/api/v1/artworks/141892
+Artworks,141892,artwork_type_title,Print,Print,True,https://api.artic.edu/api/v1/artworks/141892
+Artworks,208758,id,208758,208758,True,https://api.artic.edu/api/v1/artworks/208758
+Artworks,208758,title,Protest Surrounding the Construction of Narita Airport,Protest Surrounding the Construction of Narita Airport,True,https://api.artic.edu/api/v1/artworks/208758
+Artworks,208758,artist_id,110752,110752,True,https://api.artic.edu/api/v1/artworks/208758
+Artworks,208758,artist_ids,[110752],[110752],True,https://api.artic.edu/api/v1/artworks/208758
+Artworks,208758,date_start,1962,1962,True,https://api.artic.edu/api/v1/artworks/208758
+Artworks,208758,date_end,1978,1978,True,https://api.artic.edu/api/v1/artworks/208758
+Artworks,208758,artwork_type_title,Photograph,Photograph,True,https://api.artic.edu/api/v1/artworks/208758
+Artworks,89240,id,89240,89240,True,https://api.artic.edu/api/v1/artworks/89240
+Artworks,89240,title,Self-Portrait of the Sculptor Antonio Canova,Self-Portrait of the Sculptor Antonio Canova,True,https://api.artic.edu/api/v1/artworks/89240
+Artworks,89240,artist_id,33858,33858,True,https://api.artic.edu/api/v1/artworks/89240
+Artworks,89240,artist_ids,[33858],[33858],True,https://api.artic.edu/api/v1/artworks/89240
+Artworks,89240,date_start,1812,1812,True,https://api.artic.edu/api/v1/artworks/89240
+Artworks,89240,date_end,1812,1812,True,https://api.artic.edu/api/v1/artworks/89240
+Artworks,89240,artwork_type_title,Sculpture,Sculpture,True,https://api.artic.edu/api/v1/artworks/89240
+Original agents,99277,id,99277,99277,True,https://api.artic.edu/api/v1/agents/99277
+Original agents,99277,title,Denise Bellon,Denise Bellon,True,https://api.artic.edu/api/v1/agents/99277
+Original agents,99277,birth_date,1902,1902,True,https://api.artic.edu/api/v1/agents/99277
+Original agents,99277,death_date,1999,1999,True,https://api.artic.edu/api/v1/agents/99277
+Original agents,99277,agent_type_title,Individual,Individual,True,https://api.artic.edu/api/v1/agents/99277
+Original agents,34020,id,34020,34020,True,https://api.artic.edu/api/v1/agents/34020
+Original agents,34020,title,Bruce Conner,Bruce Conner,True,https://api.artic.edu/api/v1/agents/34020
+Original agents,34020,birth_date,1933,1933,True,https://api.artic.edu/api/v1/agents/34020
+Original agents,34020,death_date,2008,2008,True,https://api.artic.edu/api/v1/agents/34020
+Original agents,34020,agent_type_title,Individual,Individual,True,https://api.artic.edu/api/v1/agents/34020
+Original agents,53971,id,53971,53971,True,https://api.artic.edu/api/v1/agents/53971
+Original agents,53971,title,Etienne Barthélemy Garnier,Etienne Barthélemy Garnier,True,https://api.artic.edu/api/v1/agents/53971
+Original agents,53971,birth_date,1759,1759,True,https://api.artic.edu/api/v1/agents/53971
+Original agents,53971,death_date,1849,1849,True,https://api.artic.edu/api/v1/agents/53971
+Original agents,53971,agent_type_title,Individual,Individual,True,https://api.artic.edu/api/v1/agents/53971
+Original agents,36605,id,36605,36605,True,https://api.artic.edu/api/v1/agents/36605
+Original agents,36605,title,Maekawa Senpan,Maekawa Senpan,True,https://api.artic.edu/api/v1/agents/36605
+Original agents,36605,birth_date,1888,1888,True,https://api.artic.edu/api/v1/agents/36605
+Original agents,36605,death_date,1960,1960,True,https://api.artic.edu/api/v1/agents/36605
+Original agents,36605,agent_type_title,Individual,Individual,True,https://api.artic.edu/api/v1/agents/36605
+Original agents,35201,id,35201,35201,True,https://api.artic.edu/api/v1/agents/35201
+Original agents,35201,title,Gertrude Käsebier,Gertrude Käsebier,True,https://api.artic.edu/api/v1/agents/35201
+Original agents,35201,birth_date,1852,1852,True,https://api.artic.edu/api/v1/agents/35201
+Original agents,35201,death_date,1934,1934,True,https://api.artic.edu/api/v1/agents/35201
+Original agents,35201,agent_type_title,Individual,Individual,True,https://api.artic.edu/api/v1/agents/35201
+Supplemental agents,75231,id,75231,75231,True,https://api.artic.edu/api/v1/agents/75231
+Supplemental agents,75231,title,Arthur Guy Mager,Arthur Guy Mager,True,https://api.artic.edu/api/v1/agents/75231
+Supplemental agents,75231,birth_date,,,True,https://api.artic.edu/api/v1/agents/75231
+Supplemental agents,75231,death_date,,,True,https://api.artic.edu/api/v1/agents/75231
+Supplemental agents,75231,agent_type_title,Individual,Individual,True,https://api.artic.edu/api/v1/agents/75231
+Supplemental agents,113888,id,113888,113888,True,https://api.artic.edu/api/v1/agents/113888
+Supplemental agents,113888,title,Katja of Sweden,Katja of Sweden,True,https://api.artic.edu/api/v1/agents/113888
+Supplemental agents,113888,birth_date,,,True,https://api.artic.edu/api/v1/agents/113888
+Supplemental agents,113888,death_date,,,True,https://api.artic.edu/api/v1/agents/113888
+Supplemental agents,113888,agent_type_title,Corporate Body,Corporate Body,True,https://api.artic.edu/api/v1/agents/113888
+Supplemental agents,87221,id,87221,87221,True,https://api.artic.edu/api/v1/agents/87221
+Supplemental agents,87221,title,Stuttgarter Gardinenfabrik,Stuttgarter Gardinenfabrik,True,https://api.artic.edu/api/v1/agents/87221
+Supplemental agents,87221,birth_date,,,True,https://api.artic.edu/api/v1/agents/87221
+Supplemental agents,87221,death_date,,,True,https://api.artic.edu/api/v1/agents/87221
+Supplemental agents,87221,agent_type_title,Corporate Body,Corporate Body,True,https://api.artic.edu/api/v1/agents/87221
+Supplemental agents,84027,id,84027,84027,True,https://api.artic.edu/api/v1/agents/84027
+Supplemental agents,84027,title,Evans Products Company,Evans Products Company,True,https://api.artic.edu/api/v1/agents/84027
+Supplemental agents,84027,birth_date,,,True,https://api.artic.edu/api/v1/agents/84027
+Supplemental agents,84027,death_date,,,True,https://api.artic.edu/api/v1/agents/84027
+Supplemental agents,84027,agent_type_title,Corporate Body,Corporate Body,True,https://api.artic.edu/api/v1/agents/84027
+Supplemental agents,74657,id,74657,74657,True,https://api.artic.edu/api/v1/agents/74657
+Supplemental agents,74657,title,Raxon Fabrics Corp.,Raxon Fabrics Corp.,True,https://api.artic.edu/api/v1/agents/74657
+Supplemental agents,74657,birth_date,,,True,https://api.artic.edu/api/v1/agents/74657
+Supplemental agents,74657,death_date,,,True,https://api.artic.edu/api/v1/agents/74657
+Supplemental agents,74657,agent_type_title,Corporate Body,Corporate Body,True,https://api.artic.edu/api/v1/agents/74657
+Exhibitions,4744,id,4744,4744,True,https://api.artic.edu/api/v1/exhibitions/4744
+Exhibitions,4744,title,Applied Arts (Art Crafts) 14th Annual,Applied Arts (Art Crafts) 14th Annual,True,https://api.artic.edu/api/v1/exhibitions/4744
+Exhibitions,4744,aic_start_at,1915-10-07T00:00:00-06:00,1915-10-07T00:00:00-06:00,True,https://api.artic.edu/api/v1/exhibitions/4744
+Exhibitions,4744,aic_end_at,1915-11-03T00:00:00-06:00,1915-11-03T00:00:00-06:00,True,https://api.artic.edu/api/v1/exhibitions/4744
+Exhibitions,4744,artwork_ids,[],[],True,https://api.artic.edu/api/v1/exhibitions/4744
+Exhibitions,7696,id,7696,7696,True,https://api.artic.edu/api/v1/exhibitions/7696
+Exhibitions,7696,title,Dutch and Flemish Paintings from the Hermitage,Dutch and Flemish Paintings from the Hermitage,True,https://api.artic.edu/api/v1/exhibitions/7696
+Exhibitions,7696,aic_start_at,1988-07-09T00:00:00-05:00,1988-07-09T00:00:00-05:00,True,https://api.artic.edu/api/v1/exhibitions/7696
+Exhibitions,7696,aic_end_at,1988-09-18T00:00:00-05:00,1988-09-18T00:00:00-05:00,True,https://api.artic.edu/api/v1/exhibitions/7696
+Exhibitions,7696,artwork_ids,[],[],True,https://api.artic.edu/api/v1/exhibitions/7696
+Exhibitions,7329,id,7329,7329,True,https://api.artic.edu/api/v1/exhibitions/7329
+Exhibitions,7329,title,Chicago and Vicinity 46th Annual,Chicago and Vicinity 46th Annual,True,https://api.artic.edu/api/v1/exhibitions/7329
+Exhibitions,7329,aic_start_at,1942-03-12T00:00:00-05:00,1942-03-12T00:00:00-05:00,True,https://api.artic.edu/api/v1/exhibitions/7329
+Exhibitions,7329,aic_end_at,1942-04-26T00:00:00-05:00,1942-04-26T00:00:00-05:00,True,https://api.artic.edu/api/v1/exhibitions/7329
+Exhibitions,7329,artwork_ids,[],[],True,https://api.artic.edu/api/v1/exhibitions/7329
+Exhibitions,1396,id,1396,1396,True,https://api.artic.edu/api/v1/exhibitions/1396
+Exhibitions,1396,title,Picasso and Chicago,Picasso and Chicago,True,https://api.artic.edu/api/v1/exhibitions/1396
+Exhibitions,1396,aic_start_at,2013-02-13T00:00:00-06:00,2013-02-13T00:00:00-06:00,True,https://api.artic.edu/api/v1/exhibitions/1396
+Exhibitions,1396,aic_end_at,2013-05-12T00:00:00-05:00,2013-05-12T00:00:00-05:00,True,https://api.artic.edu/api/v1/exhibitions/1396
+Exhibitions,1396,artwork_ids,[],[],True,https://api.artic.edu/api/v1/exhibitions/1396
+Exhibitions,9287,id,9287,9287,True,https://api.artic.edu/api/v1/exhibitions/9287
+Exhibitions,9287,title,Canova: Sketching in Clay,Canova: Sketching in Clay,True,https://api.artic.edu/api/v1/exhibitions/9287
+Exhibitions,9287,aic_start_at,2023-11-19T00:00:00-06:00,2023-11-19T00:00:00-06:00,True,https://api.artic.edu/api/v1/exhibitions/9287
+Exhibitions,9287,aic_end_at,2024-03-18T00:00:00-05:00,2024-03-18T00:00:00-05:00,True,https://api.artic.edu/api/v1/exhibitions/9287
+Exhibitions,9287,artwork_ids,"[25221, 89240, 102591, 160236, 217534, 260557, 260558, 260559, 260560, 260563, 260565]","[25221, 89240, 102591, 160236, 217534, 260557, 260558, 260559, 260560, 260563, 260565]",True,https://api.artic.edu/api/v1/exhibitions/9287

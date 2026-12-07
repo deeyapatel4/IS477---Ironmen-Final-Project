@@ -1,0 +1,47 @@
+===== SOURCE ACCURACY VERIFICATION =====
+Verification time: 2026-12-07T22:05:00.540216+00:00
+Sample size: 5 records per input dataset
+Sampling random seed: 477
+
+===== Artworks =====
+Record 74106: 7/7 available fields matched
+Record 41010: 7/7 available fields matched
+Record 141892: 7/7 available fields matched
+Record 208758: 7/7 available fields matched
+Record 89240: 7/7 available fields matched
+
+===== Original agents =====
+Record 99277: 5/5 available fields matched
+Record 34020: 5/5 available fields matched
+Record 53971: 5/5 available fields matched
+Record 36605: 5/5 available fields matched
+Record 35201: 5/5 available fields matched
+
+===== Supplemental agents =====
+Record 75231: 5/5 available fields matched
+Record 113888: 5/5 available fields matched
+Record 87221: 5/5 available fields matched
+Record 84027: 5/5 available fields matched
+Record 74657: 5/5 available fields matched
+
+===== Exhibitions =====
+Record 4744: 5/5 available fields matched
+Record 7696: 5/5 available fields matched
+Record 7329: 5/5 available fields matched
+Record 1396: 5/5 available fields matched
+Record 9287: 5/5 available fields matched
+
+===== VERIFICATION SUMMARY =====
+Records requested: 20
+Records retrieved: 20
+Failed requests: 0
+Total field comparisons: 110
+Available fields checked: 110
+Matched fields: 110
+Mismatched fields: 0
+Unavailable fields: 0
+Field agreement rate: 100.00%
+
+This assessment measures agreement with the museum API at verification time.
+It does not independently establish the historical accuracy of museum records.
+Original datasets were not modified.

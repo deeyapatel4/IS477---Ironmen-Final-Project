@@ -1,0 +1,294 @@
+[
+  {
+    "dataset": "Artworks",
+    "record_id": 74106,
+    "source_url": "https://api.artic.edu/api/v1/artworks/74106",
+    "verified_at": "2026-12-07T22:05:00.540216+00:00",
+    "fields": {
+      "id": 74106,
+      "title": "Portrait of a Mother and Her Son (Probably Jane, Duchess of Gordon, and her Son George, First Marquess of Huntley)",
+      "artist_id": 36432,
+      "artist_ids": [
+        36432
+      ],
+      "date_start": 1773,
+      "date_end": 1783,
+      "artwork_type_title": "Drawing and Watercolor"
+    }
+  },
+  {
+    "dataset": "Artworks",
+    "record_id": 41010,
+    "source_url": "https://api.artic.edu/api/v1/artworks/41010",
+    "verified_at": "2026-12-07T22:05:00.540216+00:00",
+    "fields": {
+      "id": 41010,
+      "title": "Girl in Plumed Hat (Mlle Antoinette)",
+      "artist_id": 35670,
+      "artist_ids": [
+        35670
+      ],
+      "date_start": 1919,
+      "date_end": 1919,
+      "artwork_type_title": "Drawing and Watercolor"
+    }
+  },
+  {
+    "dataset": "Artworks",
+    "record_id": 141892,
+    "source_url": "https://api.artic.edu/api/v1/artworks/141892",
+    "verified_at": "2026-12-07T22:05:00.540216+00:00",
+    "fields": {
+      "id": 141892,
+      "title": "“- Enough, enough, it's much too tight!! - But not at all, Monsieur, this fabric suits you like a glove!”, plate 5 from Coquetterie",
+      "artist_id": 40517,
+      "artist_ids": [
+        40517
+      ],
+      "date_start": 1839,
+      "date_end": 1839,
+      "artwork_type_title": "Print"
+    }
+  },
+  {
+    "dataset": "Artworks",
+    "record_id": 208758,
+    "source_url": "https://api.artic.edu/api/v1/artworks/208758",
+    "verified_at": "2026-12-07T22:05:00.540216+00:00",
+    "fields": {
+      "id": 208758,
+      "title": "Protest Surrounding the Construction of Narita Airport",
+      "artist_id": 110752,
+      "artist_ids": [
+        110752
+      ],
+      "date_start": 1962,
+      "date_end": 1978,
+      "artwork_type_title": "Photograph"
+    }
+  },
+  {
+    "dataset": "Artworks",
+    "record_id": 89240,
+    "source_url": "https://api.artic.edu/api/v1/artworks/89240",
+    "verified_at": "2026-12-07T22:05:00.540216+00:00",
+    "fields": {
+      "id": 89240,
+      "title": "Self-Portrait of the Sculptor Antonio Canova",
+      "artist_id": 33858,
+      "artist_ids": [
+        33858
+      ],
+      "date_start": 1812,
+      "date_end": 1812,
+      "artwork_type_title": "Sculpture"
+    }
+  },
+  {
+    "dataset": "Original agents",
+    "record_id": 99277,
+    "source_url": "https://api.artic.edu/api/v1/agents/99277",
+    "verified_at": "2026-12-07T22:05:00.540216+00:00",
+    "fields": {
+      "id": 99277,
+      "title": "Denise Bellon",
+      "birth_date": 1902,
+      "death_date": 1999,
+      "agent_type_title": "Individual"
+    }
+  },
+  {
+    "dataset": "Original agents",
+    "record_id": 34020,
+    "source_url": "https://api.artic.edu/api/v1/agents/34020",
+    "verified_at": "2026-12-07T22:05:00.540216+00:00",
+    "fields": {
+      "id": 34020,
+      "title": "Bruce Conner",
+      "birth_date": 1933,
+      "death_date": 2008,
+      "agent_type_title": "Individual"
+    }
+  },
+  {
+    "dataset": "Original agents",
+    "record_id": 53971,
+    "source_url": "https://api.artic.edu/api/v1/agents/53971",
+    "verified_at": "2026-12-07T22:05:00.540216+00:00",
+    "fields": {
+      "id": 53971,
+      "title": "Etienne Barthélemy Garnier",
+      "birth_date": 1759,
+      "death_date": 1849,
+      "agent_type_title": "Individual"
+    }
+  },
+  {
+    "dataset": "Original agents",
+    "record_id": 36605,
+    "source_url": "https://api.artic.edu/api/v1/agents/36605",
+    "verified_at": "2026-12-07T22:05:00.540216+00:00",
+    "fields": {
+      "id": 36605,
+      "title": "Maekawa Senpan",
+      "birth_date": 1888,
+      "death_date": 1960,
+      "agent_type_title": "Individual"
+    }
+  },
+  {
+    "dataset": "Original agents",
+    "record_id": 35201,
+    "source_url": "https://api.artic.edu/api/v1/agents/35201",
+    "verified_at": "2026-12-07T22:05:00.540216+00:00",
+    "fields": {
+      "id": 35201,
+      "title": "Gertrude Käsebier",
+      "birth_date": 1852,
+      "death_date": 1934,
+      "agent_type_title": "Individual"
+    }
+  },
+  {
+    "dataset": "Supplemental agents",
+    "record_id": 75231,
+    "source_url": "https://api.artic.edu/api/v1/agents/75231",
+    "verified_at": "2026-12-07T22:05:00.540216+00:00",
+    "fields": {
+      "id": 75231,
+      "title": "Arthur Guy Mager",
+      "birth_date": null,
+      "death_date": null,
+      "agent_type_title": "Individual"
+    }
+  },
+  {
+    "dataset": "Supplemental agents",
+    "record_id": 113888,
+    "source_url": "https://api.artic.edu/api/v1/agents/113888",
+    "verified_at": "2026-12-07T22:05:00.540216+00:00",
+    "fields": {
+      "id": 113888,
+      "title": "Katja of Sweden",
+      "birth_date": null,
+      "death_date": null,
+      "agent_type_title": "Corporate Body"
+    }
+  },
+  {
+    "dataset": "Supplemental agents",
+    "record_id": 87221,
+    "source_url": "https://api.artic.edu/api/v1/agents/87221",
+    "verified_at": "2026-12-07T22:05:00.540216+00:00",
+    "fields": {
+      "id": 87221,
+      "title": "Stuttgarter Gardinenfabrik",
+      "birth_date": null,
+      "death_date": null,
+      "agent_type_title": "Corporate Body"
+    }
+  },
+  {
+    "dataset": "Supplemental agents",
+    "record_id": 84027,
+    "source_url": "https://api.artic.edu/api/v1/agents/84027",
+    "verified_at": "2026-12-07T22:05:00.540216+00:00",
+    "fields": {
+      "id": 84027,
+      "title": "Evans Products Company",
+      "birth_date": null,
+      "death_date": null,
+      "agent_type_title": "Corporate Body"
+    }
+  },
+  {
+    "dataset": "Supplemental agents",
+    "record_id": 74657,
+    "source_url": "https://api.artic.edu/api/v1/agents/74657",
+    "verified_at": "2026-12-07T22:05:00.540216+00:00",
+    "fields": {
+      "id": 74657,
+      "title": "Raxon Fabrics Corp.",
+      "birth_date": null,
+      "death_date": null,
+      "agent_type_title": "Corporate Body"
+    }
+  },
+  {
+    "dataset": "Exhibitions",
+    "record_id": 4744,
+    "source_url": "https://api.artic.edu/api/v1/exhibitions/4744",
+    "verified_at": "2026-12-07T22:05:00.540216+00:00",
+    "fields": {
+      "id": 4744,
+      "title": "Applied Arts (Art Crafts) 14th Annual",
+      "aic_start_at": "1915-10-07T00:00:00-06:00",
+      "aic_end_at": "1915-11-03T00:00:00-06:00",
+      "artwork_ids": []
+    }
+  },
+  {
+    "dataset": "Exhibitions",
+    "record_id": 7696,
+    "source_url": "https://api.artic.edu/api/v1/exhibitions/7696",
+    "verified_at": "2026-12-07T22:05:00.540216+00:00",
+    "fields": {
+      "id": 7696,
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "aic_start_at": "1988-07-09T00:00:00-05:00",
+      "aic_end_at": "1988-09-18T00:00:00-05:00",
+      "artwork_ids": []
+    }
+  },
+  {
+    "dataset": "Exhibitions",
+    "record_id": 7329,
+    "source_url": "https://api.artic.edu/api/v1/exhibitions/7329",
+    "verified_at": "2026-12-07T22:05:00.540216+00:00",
+    "fields": {
+      "id": 7329,
+      "title": "Chicago and Vicinity 46th Annual",
+      "aic_start_at": "1942-03-12T00:00:00-05:00",
+      "aic_end_at": "1942-04-26T00:00:00-05:00",
+      "artwork_ids": []
+    }
+  },
+  {
+    "dataset": "Exhibitions",
+    "record_id": 1396,
+    "source_url": "https://api.artic.edu/api/v1/exhibitions/1396",
+    "verified_at": "2026-12-07T22:05:00.540216+00:00",
+    "fields": {
+      "id": 1396,
+      "title": "Picasso and Chicago",
+      "aic_start_at": "2013-02-13T00:00:00-06:00",
+      "aic_end_at": "2013-05-12T00:00:00-05:00",
+      "artwork_ids": []
+    }
+  },
+  {
+    "dataset": "Exhibitions",
+    "record_id": 9287,
+    "source_url": "https://api.artic.edu/api/v1/exhibitions/9287",
+    "verified_at": "2026-12-07T22:05:00.540216+00:00",
+    "fields": {
+      "id": 9287,
+      "title": "Canova: Sketching in Clay",
+      "aic_start_at": "2023-11-19T00:00:00-06:00",
+      "aic_end_at": "2024-03-18T00:00:00-05:00",
+      "artwork_ids": [
+        217534,
+        160236,
+        102591,
+        89240,
+        25221,
+        260557,
+        260558,
+        260559,
+        260560,
+        260563,
+        260565
+      ]
+    }
+  }
+]
