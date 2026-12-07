@@ -68,7 +68,7 @@ The project emphasizes transparency and reproducibility through preserved source
 
 ## Data Cleaning
 
-**Person 1 | Name: __________**
+**Person 1 | Name: Jodi Domingo**
 
 The data cleaning process was designed to address issues identified during the data quality assessments and prepare the three datasets for successful integration. The main objectives were to improve consistency, standardize relevant variables, preserve important source information, and ensure that all cleaning operations could be reproduced. The cleaning process was implemented using Python and the pandas library.
 
@@ -296,7 +296,7 @@ One of the main challenges was determining how to standardize artwork informatio
 
 ### Person 1
 
-**Name:** __________
+**Name:** Jodi Domingo
 
 **Project Responsibilities and Contributions:**
 
