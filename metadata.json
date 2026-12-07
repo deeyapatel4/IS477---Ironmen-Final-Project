@@ -1,0 +1,181 @@
+
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Artist and Artwork Representation Across Art Institute of Chicago Exhibitions",
+  "description": "An integrated dataset examining the representation of artists and artwork categories across documented exhibitions at the Art Institute of Chicago. The project combines exhibition, artwork, and agent records using museum-provided identifiers. The data undergoes quality assessment, cleaning, integration, and analysis through a reproducible Python workflow.",
+  "identifier": "IS477-FA26-Ironmen",
+  "version": "1.0",
+  "dateCreated": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "inLanguage": "en",
+  "url": "https://github.com/deeyapatel4/IS477---Ironmen-Final-Project",
+  "creator": [
+    {
+      "@type": "Person",
+      "name": "Jodi Domingo"
+    },
+    {
+      "@type": "Person",
+      "name": "Deeya Patel"
+    },
+    {
+      "@type": "Person",
+      "name": "Rachel Tseng"
+    },
+    {
+      "@type": "Person",
+      "name": "Saint Luan"
+    }
+  ],
+  "keywords": [
+    "Art Institute of Chicago",
+    "Artworks",
+    "Artists",
+    "Exhibitions",
+    "Data curation",
+    "Data quality",
+    "Data cleaning",
+    "Data integration",
+    "Museum collections",
+    "Reproducibility"
+  ],
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "Art Institute of Chicago, Chicago, Illinois, United States"
+  },
+  "temporalCoverage": "1893/2027",
+  "isAccessibleForFree": true,
+  "conditionsOfAccess": "The project files are available through the public GitHub repository. Reuse of source data is subject to the Art Institute of Chicago's applicable data licensing and usage terms.",
+  "isBasedOn": [
+    {
+      "@type": "Dataset",
+      "name": "Art Institute of Chicago Artworks",
+      "url": "https://api.artic.edu/api/v1/artworks",
+      "creator": {
+        "@type": "Organization",
+        "name": "Art Institute of Chicago"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "name": "Art Institute of Chicago Agents",
+      "url": "https://api.artic.edu/api/v1/agents",
+      "creator": {
+        "@type": "Organization",
+        "name": "Art Institute of Chicago"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "name": "Art Institute of Chicago Exhibitions",
+      "url": "https://api.artic.edu/api/v1/exhibitions",
+      "creator": {
+        "@type": "Organization",
+        "name": "Art Institute of Chicago"
+      }
+    }
+  ],
+  "measurementTechnique": "API-based data acquisition, SHA-256 integrity verification, data quality assessment, data cleaning, identifier-based record integration, descriptive statistical analysis, and visualization using Python.",
+  "variableMeasured": [
+    {
+      "@type": "PropertyValue",
+      "name": "exhibition_id",
+      "description": "Unique museum identifier for an exhibition."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "artwork_id",
+      "description": "Unique museum identifier for an artwork."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "artist_id",
+      "description": "Museum agent identifier associated with an artwork."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "exhibition_year",
+      "description": "Year derived from the exhibition start date."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "exhibition_decade",
+      "description": "Decade derived from the exhibition start year."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "artwork_category",
+      "description": "Broad artwork category derived from the museum's artwork type field."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "classification_title",
+      "description": "Original artwork classification supplied by the museum."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "style_title",
+      "description": "Artwork style supplied by the museum when available."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "agent_type_title",
+      "description": "Type of agent, such as an individual, culture, or organization."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "birth_date",
+      "description": "Recorded birth year of an agent when available."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "death_date",
+      "description": "Recorded death year of an agent when available."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "fully_matched",
+      "description": "Indicates whether an integrated relationship successfully matches exhibition, artwork, and agent records."
+    }
+  ],
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "name": "Cleaned exhibitions",
+      "description": "1000 cleaned exhibition records.",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://raw.githubusercontent.com/deeyapatel4/IS477---Ironmen-Final-Project/main/data/cleaned/exhibitions.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Cleaned artworks",
+      "description": "6152 cleaned artwork records.",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://raw.githubusercontent.com/deeyapatel4/IS477---Ironmen-Final-Project/main/data/cleaned/artworks.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Cleaned agents",
+      "description": "1552 cleaned agent records, including 74 supplemental records.",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://raw.githubusercontent.com/deeyapatel4/IS477---Ironmen-Final-Project/main/data/cleaned/agents.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Integrated exhibition-artwork relationships",
+      "description": "6436 unique exhibition-artwork relationships.",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://raw.githubusercontent.com/deeyapatel4/IS477---Ironmen-Final-Project/main/data/integrated/exhibition_artworks.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Integrated exhibition-artwork-agent relationships",
+      "description": "6687 integrated rows, including 6312 fully matched rows.",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://raw.githubusercontent.com/deeyapatel4/IS477---Ironmen-Final-Project/main/data/integrated/integrated_data.csv"
+    }
+  ],
+  "abstract": "The integrated dataset contains 6436 exhibition-artwork relationships and 6687 expanded exhibition-artwork-agent rows. Of these expanded rows, 6312 are fully matched, resulting in a 94.39 percent row-level integration rate. All available artist identifiers were successfully matched. Historical analysis includes 179 exhibitions with matched artworks and 6433 exhibition-artwork relationships.",
+  "disambiguatingDescription": "The dataset represents a documented subset of the museum's exhibitions rather than a complete exhibition history. Of the 1000 collected exhibitions, 820 lack artwork references. Artwork style information is frequently missing. Historical analysis excludes future-dated exhibitions and exhibitions without valid start years, using December 7, 2026 as the cutoff date."
+}
