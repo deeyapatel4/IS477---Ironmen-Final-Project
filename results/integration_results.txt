@@ -1,0 +1,35 @@
+===== DATA INTEGRATION =====
+Source exhibitions: 1000
+Source artworks: 6152
+Source agents: 1478
+
+===== EXHIBITION-ARTWORK LINKS =====
+Original artwork references: 6436
+Duplicate relationships removed: 0
+Unique exhibition-artwork links: 6436
+
+===== EXHIBITION-ARTWORK INTEGRATION =====
+Total relationship rows: 6436
+Matched artwork relationships: 6436
+Unmatched artwork relationships: 0
+Unique matched exhibitions: 180
+Unique matched artworks: 6152
+
+===== ARTIST RELATIONSHIPS =====
+Duplicate artist links removed: 0
+Rows after expanding artist lists: 6687
+Rows without artist references: 375
+
+===== FINAL INTEGRATION RESULTS =====
+Total integrated rows: 6687
+Fully matched rows: 6125
+Rows with artist IDs but no matching agent: 187
+Unique fully matched exhibitions: 176
+Unique fully matched artworks: 5784
+Unique fully matched artists: 1478
+Fully matched row rate: 91.60%
+
+===== OUTPUT FILES =====
+data/integrated/exhibition_artworks.csv
+data/integrated/integrated_data.csv
+Data integration complete.
