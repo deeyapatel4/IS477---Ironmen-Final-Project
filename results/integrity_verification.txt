@@ -1,0 +1,16 @@
+===== DATA INTEGRITY VERIFICATION =====
+
+Checking manifest: data/linked/checksums.sha256
+data/linked/agents.csv: OK
+data/linked/artworks.csv: OK
+data/linked/exhibitions.csv: OK
+
+Checking manifest: data/supplemental/checksums.sha256
+data/supplemental/agents.csv: OK
+data/supplemental/requested_artist_ids.csv: OK
+
+===== VERIFICATION SUMMARY =====
+Files checked: 5
+Files passed: 5
+Verification failures: 0
+All input data integrity checks passed.
