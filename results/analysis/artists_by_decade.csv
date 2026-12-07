@@ -1,0 +1,7 @@
+exhibition_decade,unique_agents,exhibition_artist_pairs,exhibitions_with_matched_agents,mean_agents_per_exhibition
+1930,1,1,1,1.0
+1970,2,2,1,2.0
+1990,15,15,1,15.0
+2000,239,255,15,17.0
+2010,962,1070,86,12.44186046511628
+2020,608,689,71,9.704225352112676
