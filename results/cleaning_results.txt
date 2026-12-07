@@ -1,0 +1,35 @@
+===== ARTWORK CLEANING =====
+Original rows: 6152
+Cleaned rows: 6152
+Cleaned columns: 19
+Missing classifications: 200
+Missing styles: 3978
+Unknown artwork categories: 1
+Artworks with multiple artists: 160
+Artworks without artist references: 368
+
+===== AGENT CLEANING =====
+Original rows: 1478
+Cleaned rows: 1478
+Cleaned columns: 10
+Individual agents: 1378
+Missing birth years: 232
+Missing death years: 485
+
+===== EXHIBITION CLEANING =====
+Original rows: 1000
+Cleaned rows: 1000
+Cleaned columns: 17
+Missing or invalid start dates: 8
+Future exhibitions: 7
+Exhibitions without artwork references: 820
+Exhibitions with artwork references: 180
+
+===== CLEANING SUMMARY =====
+Final artwork records: 6152
+Final agent records: 1478
+Final exhibition records: 1000
+Original datasets preserved.
+No source records removed.
+Cleaned datasets saved to data/cleaned/
+Data cleaning complete.
