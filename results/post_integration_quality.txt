@@ -1,0 +1,160 @@
+===== POST-INTEGRATION QUALITY ASSESSMENT =====
+Exhibition-artwork rows: 6436
+Integrated rows: 6687
+
+===== COMPLETENESS =====
+
+Exhibition-artwork dataset:
+exhibition_title: 0 missing (0.00%)
+exhibition_year: 0 missing (0.00%)
+artwork_title: 0 missing (0.00%)
+artwork_category: 0 missing (0.00%)
+classification_title: 208 missing (3.23%)
+style_title: 4138 missing (64.29%)
+
+Integrated artist dataset:
+exhibition_year: 0 missing (0.00%)
+artwork_title: 0 missing (0.00%)
+artist_id: 375 missing (5.61%)
+agent_name: 562 missing (8.40%)
+agent_type_title: 576 missing (8.61%)
+birth_date: 1635 missing (24.45%)
+death_date: 2476 missing (37.03%)
+
+Fully matched dataset:
+classification_title: 193 missing (3.15%)
+style_title: 3980 missing (64.98%)
+agent_name: 0 missing (0.00%)
+birth_date: 1073 missing (17.52%)
+death_date: 1914 missing (31.25%)
+
+Fully matched rows: 6125 of 6687
+Fully matched row rate: 91.60%
+Fully matched exhibition coverage: 17.60%
+Fully matched artwork coverage: 94.02%
+
+===== CONSISTENCY =====
+Duplicate exhibition-artwork pairs: 0
+Duplicate exhibition-artwork-artist relationships: 0
+Missing exhibition identifiers: 0
+Missing artwork identifiers: 0
+Unique artwork categories: 36
+Unique artwork classifications: 235
+Unique artwork styles: 149
+
+Artwork category frequencies:
+artwork_category
+Print                      1602
+Photograph                 1501
+Drawing and Watercolor     1371
+Textile                     625
+Painting                    281
+Vessel                      168
+Sculpture                   148
+Book                        117
+Costume and Accessories     115
+Coin                         97
+Design                       57
+Graphic Design               47
+Decorative Arts              37
+Coverings and Hangings       35
+Metalwork                    26
+Mixed Media                  22
+Ceramics                     22
+Architectural Drawing        22
+Religious/Ritual Object      20
+Architectural fragment       17
+Furnishings                  14
+Furniture                    13
+non-art                      12
+Film, Video, New Media       10
+Time Based Media              9
+Model                         8
+Mask                          8
+Miniature Painting            7
+Installation                  7
+Funerary Object               6
+Medals                        5
+Archives (groupings)          2
+Audio-Video                   2
+Unknown                       1
+Arms                          1
+Basketry                      1
+
+===== ACCURACY AND RELATIONSHIP VALIDITY =====
+Unexpected exhibition-artwork relationships: 0
+Missing expected exhibition-artwork relationships: 0
+Unexpected artwork-artist relationships: 0
+Missing expected artwork-artist relationships: 0
+Matched artist IDs absent from source agents: 0
+Artwork start year after end year: 0
+Agent birth year after death year: 0
+Exhibition start date after end date: 0
+Note: These checks establish internal validity, not independent real-world accuracy.
+
+===== TIMELINESS =====
+
+exhibition_source_updated_at
+Earliest: 1976-09-02 16:20:00+00:00
+Latest: 2026-12-03 20:10:42+00:00
+Missing or invalid: 0
+
+exhibition_updated_at
+Earliest: 2026-05-20 13:02:56+00:00
+Latest: 2026-12-07 05:38:31+00:00
+Missing or invalid: 0
+
+exhibition_timestamp
+Earliest: 2026-12-07 21:19:31+00:00
+Latest: 2026-12-07 21:20:12+00:00
+Missing or invalid: 0
+
+artwork_source_updated_at
+Earliest: 2021-07-29 15:22:58+00:00
+Latest: 2026-12-07 19:59:18+00:00
+Missing or invalid: 0
+
+artwork_updated_at
+Earliest: 2026-03-03 09:53:20+00:00
+Latest: 2026-12-07 21:20:38+00:00
+Missing or invalid: 0
+
+artwork_timestamp
+Earliest: 2026-12-07 21:20:13+00:00
+Latest: 2026-12-07 21:23:25+00:00
+Missing or invalid: 0
+
+agent_source_updated_at
+Earliest: 1976-09-02 16:20:00+00:00
+Latest: 2026-12-04 15:51:14+00:00
+Missing or invalid: 0
+
+agent_updated_at
+Earliest: 2019-05-13 15:15:48+00:00
+Latest: 2026-12-07 05:42:28+00:00
+Missing or invalid: 0
+
+agent_timestamp
+Earliest: 2026-12-07 21:23:26+00:00
+Latest: 2026-12-07 21:23:47+00:00
+Missing or invalid: 0
+
+Future-dated exhibitions in integrated data: 1
+Exhibitions with missing start dates in integrated data: 0
+
+===== UNMATCHED ARTIST INVESTIGATION =====
+Unmatched artist relationship rows: 187
+Unique unmatched artist IDs: 74
+Unique artworks affected: 114
+Unique exhibitions affected: 20
+
+Missing artist IDs:
+[np.int64(2), np.int64(1152), np.int64(5442), np.int64(5853), np.int64(12632), np.int64(16480), np.int64(16985), np.int64(19541), np.int64(19723), np.int64(21798), np.int64(31459), np.int64(31577), np.int64(32990), np.int64(33386), np.int64(33632), np.int64(35298), np.int64(35471), np.int64(35605), np.int64(36068), np.int64(36344), np.int64(40490), np.int64(40507), np.int64(43017), np.int64(44847), np.int64(47383), np.int64(47467), np.int64(47480), np.int64(47503), np.int64(47618), np.int64(47800), np.int64(60146), np.int64(62805), np.int64(64456), np.int64(73553), np.int64(74657), np.int64(74659), np.int64(75031), np.int64(75231), np.int64(75233), np.int64(78907), np.int64(84027), np.int64(84221), np.int64(86315), np.int64(86803), np.int64(87155), np.int64(87157), np.int64(87221), np.int64(100920), np.int64(106006), np.int64(106612), np.int64(108778), np.int64(108781), np.int64(108787), np.int64(109106), np.int64(109107), np.int64(109186), np.int64(109188), np.int64(109192), np.int64(109221), np.int64(109232), np.int64(113107), np.int64(113576), np.int64(113888), np.int64(114115), np.int64(115110), np.int64(115646), np.int64(116308), np.int64(116888), np.int64(117360), np.int64(117772), np.int64(118384), np.int64(118414), np.int64(118415), np.int64(118890)]
+
+===== HISTORICAL ANALYSIS ELIGIBILITY =====
+Eligible historical exhibition-artwork rows: 6433
+Eligible historical exhibitions: 179
+Eligible historical artist relationship rows: 6122
+Unique individual artists with known birth years: 1239
+
+Post-integration quality assessment complete.
