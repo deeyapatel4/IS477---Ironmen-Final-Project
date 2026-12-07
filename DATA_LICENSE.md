@@ -86,3 +86,6 @@ The results describe the documented subset of exhibitions and should not be inte
 Software licensing is separate from source data licensing.
 
 Any license adopted for the project team's original Python scripts does not replace the licenses applicable to third-party data or software dependencies.
+
+
+The project team's original Python software is distributed under the MIT License. See [LICENSE](LICENSE) for the full license text. This software license does not apply to the original museum datasets, artwork descriptions, artwork images, or third-party software dependencies.
