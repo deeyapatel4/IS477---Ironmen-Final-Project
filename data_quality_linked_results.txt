@@ -1,0 +1,209 @@
+LINKED DATASETS: PRE-INTEGRATION QUALITY ASSESSMENT
+
+============================================================
+ARTWORKS
+============================================================
+
+GENERAL INFORMATION
+File: data/linked/artworks.csv
+Rows: 6152
+Columns: 108
+File size (bytes): 17964351
+
+COMPLETENESS
+id: 0 missing (0.00%)
+title: 0 missing (0.00%)
+artist_id: 368 missing (5.98%)
+artist_title: 368 missing (5.98%)
+style_title: 3978 missing (64.66%)
+classification_title: 200 missing (3.25%)
+date_start: 132 missing (2.15%)
+date_end: 132 missing (2.15%)
+place_of_origin: 533 missing (8.66%)
+
+Top 10 columns with null values:
+fiscal_year_deaccession         6152
+thumbnail                       6152
+color                           6152
+boost_rank                      6145
+nomisma_id                      6132
+on_loan_display                 6117
+suggest_autocomplete_boosted    6066
+longitude                       6051
+latlon                          6051
+latitude                        6051
+dtype: int64
+
+CONSISTENCY
+Duplicate rows: 0
+Duplicate IDs: 0
+Missing IDs: 0
+
+Column data types:
+id                        int64
+title                       str
+artist_id               float64
+artist_title                str
+style_title                 str
+classification_title        str
+date_start              float64
+date_end                float64
+place_of_origin             str
+dtype: object
+
+ACCURACY AND PLAUSIBILITY
+Start year after end year: 0
+
+TIMELINESS
+
+source_updated_at:
+Earliest: 2021-05-03 23:45:58+00:00
+Latest: 2026-12-07 19:59:18+00:00
+Missing or invalid: 0
+
+updated_at:
+Earliest: 2026-03-03 09:53:20+00:00
+Latest: 2026-12-07 21:20:38+00:00
+Missing or invalid: 0
+
+timestamp:
+Earliest: 2026-12-07 21:20:13+00:00
+Latest: 2026-12-07 21:23:25+00:00
+Missing or invalid: 0
+
+COLUMN NAMES
+['id', 'api_model', 'api_link', 'is_boosted', 'title', 'alt_titles', 'main_reference_number', 'has_not_been_viewed_much', 'boost_rank', 'date_start', 'date_end', 'date_display', 'date_qualifier_title', 'date_qualifier_id', 'artist_display', 'place_of_origin', 'description', 'short_description', 'dimensions', 'dimensions_detail', 'medium_display', 'inscriptions', 'credit_line', 'catalogue_display', 'publication_history', 'exhibition_history', 'provenance_text', 'edition', 'publishing_verification_level', 'internal_department_id', 'fiscal_year', 'fiscal_year_deaccession', 'is_public_domain', 'is_zoomable', 'max_zoom_window_size', 'copyright_notice', 'has_multimedia_resources', 'has_educational_resources', 'has_advanced_imaging', 'colorfulness', 'latitude', 'longitude', 'latlon', 'is_on_view', 'on_loan_display', 'gallery_title', 'gallery_id', 'nomisma_id', 'artwork_type_title', 'artwork_type_id', 'department_title', 'department_id', 'artist_id', 'artist_title', 'alt_artist_ids', 'artist_ids', 'artist_titles', 'category_ids', 'category_titles', 'term_titles', 'style_id', 'style_title', 'alt_style_ids', 'style_ids', 'style_titles', 'classification_id', 'classification_title', 'alt_classification_ids', 'classification_ids', 'classification_titles', 'subject_id', 'alt_subject_ids', 'subject_ids', 'subject_titles', 'material_id', 'alt_material_ids', 'material_ids', 'material_titles', 'technique_id', 'alt_technique_ids', 'technique_ids', 'technique_titles', 'theme_titles', 'image_id', 'alt_image_ids', 'document_ids', 'sound_ids', 'video_ids', 'text_ids', 'section_ids', 'section_titles', 'site_ids', 'suggest_autocomplete_all', 'source_updated_at', 'updated_at', 'timestamp', 'thumbnail.lqip', 'thumbnail.width', 'thumbnail.height', 'thumbnail.alt_text', 'color.h', 'color.l', 'color.s', 'color.percentage', 'color.population', 'suggest_autocomplete_boosted', 'color', 'thumbnail']
+
+============================================================
+AGENTS
+============================================================
+
+GENERAL INFORMATION
+File: data/linked/agents.csv
+Rows: 1478
+Columns: 24
+File size (bytes): 797377
+
+COMPLETENESS
+id: 0 missing (0.00%)
+title: 0 missing (0.00%)
+is_artist: 0 missing (0.00%)
+birth_date: 232 missing (15.70%)
+death_date: 485 missing (32.81%)
+
+Top 10 columns with null values:
+wikidata_id                            1478
+ulan_id                                1477
+description                            1372
+suggest_autocomplete_boosted.input     1313
+suggest_autocomplete_boosted.weight    1313
+alt_titles                              704
+death_date                              485
+birth_date                              232
+agent_type_id                             6
+agent_type_title                          6
+dtype: int64
+
+CONSISTENCY
+Duplicate rows: 0
+Duplicate IDs: 0
+Missing IDs: 0
+
+Column data types:
+id              int64
+title             str
+is_artist        bool
+birth_date    float64
+death_date    float64
+dtype: object
+
+ACCURACY AND PLAUSIBILITY
+Birth year after death year: 0
+
+TIMELINESS
+
+source_updated_at:
+Earliest: 1976-09-02 16:20:00+00:00
+Latest: 2026-12-04 15:51:14+00:00
+Missing or invalid: 0
+
+updated_at:
+Earliest: 2019-05-13 15:15:48+00:00
+Latest: 2026-12-07 05:42:28+00:00
+Missing or invalid: 0
+
+timestamp:
+Earliest: 2026-12-07 21:23:26+00:00
+Latest: 2026-12-07 21:23:47+00:00
+Missing or invalid: 0
+
+COLUMN NAMES
+['id', 'api_model', 'api_link', 'title', 'sort_title', 'alt_titles', 'is_artist', 'agent_type_id', 'agent_type_title', 'birth_date', 'death_date', 'description', 'ulan_id', 'vocab_ids', 'wikidata_id', 'archives', 'source_updated_at', 'updated_at', 'timestamp', 'suggest_autocomplete_boosted.input', 'suggest_autocomplete_boosted.weight', 'suggest_autocomplete_all.input', 'suggest_autocomplete_all.weight', 'suggest_autocomplete_all.contexts.groupings']
+
+============================================================
+EXHIBITIONS
+============================================================
+
+GENERAL INFORMATION
+File: data/linked/exhibitions.csv
+Rows: 1000
+Columns: 27
+File size (bytes): 1481314
+
+COMPLETENESS
+id: 0 missing (0.00%)
+title: 0 missing (0.00%)
+artwork_ids: 820 missing (82.00%)
+aic_start_at: 8 missing (0.80%)
+aic_end_at: 36 missing (3.60%)
+
+Top 10 columns with null values:
+suggest_autocomplete_boosted    980
+gallery_id                      590
+gallery_title                   590
+image_id                        471
+image_url                       115
+short_description                91
+web_url                          64
+aic_end_at                       36
+aic_start_at                      8
+id                                0
+dtype: int64
+
+CONSISTENCY
+Duplicate rows: 0
+Duplicate IDs: 0
+Missing IDs: 0
+
+Column data types:
+id              int64
+title             str
+artwork_ids       str
+aic_start_at      str
+aic_end_at        str
+dtype: object
+
+ACCURACY AND PLAUSIBILITY
+Start date after end date: 0
+
+TIMELINESS
+
+source_updated_at:
+Earliest: 1976-09-02 16:20:00+00:00
+Latest: 2026-12-04 22:45:01+00:00
+Missing or invalid: 0
+
+updated_at:
+Earliest: 2026-02-04 14:55:27+00:00
+Latest: 2026-12-07 20:55:07+00:00
+Missing or invalid: 0
+
+timestamp:
+Earliest: 2026-12-07 21:19:31+00:00
+Latest: 2026-12-07 21:20:12+00:00
+Missing or invalid: 0
+
+COLUMN NAMES
+['id', 'api_model', 'api_link', 'title', 'is_featured', 'position', 'short_description', 'web_url', 'image_url', 'status', 'aic_start_at', 'aic_end_at', 'gallery_id', 'gallery_title', 'artwork_ids', 'artwork_titles', 'artist_ids', 'site_ids', 'image_id', 'alt_image_ids', 'document_ids', 'source_updated_at', 'updated_at', 'timestamp', 'suggest_autocomplete_all.input', 'suggest_autocomplete_all.contexts.groupings', 'suggest_autocomplete_boosted']
+
+Data quality assessment complete.
