@@ -1,0 +1,9 @@
+Total artworks: 200
+Total agents: 200
+Total exhibitions: 200
+Empty artwork lists: 157
+Nonempty artwork lists: 43
+Exhibitions matching artworks: 3
+Artworks matching agents: 141
+Fully matched records: 8
+Fully matched exhibitions: 3

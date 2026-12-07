@@ -1,0 +1,23 @@
+Total artworks: 6152
+Total agents: 1478
+Total exhibitions: 1000
+Empty artwork lists: 820
+Nonempty artwork lists: 180
+Exhibitions matching artworks: 180
+Artworks matching agents: 5784
+Fully matched records: 6061
+Fully matched exhibitions: 176
+
+UNIQUE RECORD COUNTS
+Unique artworks: 6152
+Unique agents: 1478
+Unique exhibitions: 1000
+
+DUPLICATE ID COUNTS
+Duplicate artwork IDs: 0
+Duplicate agent IDs: 0
+Duplicate exhibition IDs: 0
+
+INTEGRATION RATES
+Exhibition integration rate: 17.6 %
+Artwork-to-agent match rate: 94.02 %
