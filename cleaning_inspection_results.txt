@@ -1,0 +1,376 @@
+===== ARTWORK CLASSIFICATIONS =====
+Unique classifications: 235
+
+Classification frequencies:
+classification_title
+textile                                             521
+photograph                                          500
+gelatin silver (developing-out-paper) pr            411
+lithograph                                          334
+drawings (visual works)                             266
+etching                                             241
+woodblock print                                     225
+photography                                         224
+NaN                                                 200
+pen and ink drawings                                181
+painting                                            126
+prints and drawing                                  124
+graphite                                            113
+collage                                             113
+print                                               100
+drawing                                             100
+coin                                                 95
+woodcut                                              87
+design                                               84
+mezzotint                                            80
+oil on canvas                                        77
+vessel                                               71
+weaving - tapestry                                   71
+sculpture                                            71
+book                                                 69
+poster                                               68
+watercolor                                           64
+wood engraving                                       58
+Medu Art Ensemble                                    57
+chalk                                                56
+charcoal                                             52
+engraving                                            46
+portrait                                             42
+linocut                                              37
+aquatint                                             35
+gouache                                              33
+woodburytype                                         28
+Artist's Book                                        27
+color photograph                                     26
+drypoint                                             25
+pastel                                               25
+albumen silver print                                 24
+crayon                                               24
+graphic design                                       24
+ink or chalk wash                                    23
+fragment                                             23
+screenprint                                          21
+bronze                                               20
+votive offering                                      19
+printed textile                                      18
+bowl                                                 18
+costume                                              17
+weaving                                              17
+bottle                                               16
+colored pencil                                       16
+sketchbook                                           15
+acrylic paintings (visual works)                     15
+drinking vessel                                      14
+architectural fragment                               14
+ink                                                  14
+chromogenic color print                              14
+gelatin silver print                                 13
+weaving - printed                                    12
+paper                                                12
+architectural photograph                             12
+plate (general, dish)                                11
+jewelry                                              11
+earthenware                                          11
+wood                                                 11
+wallpaper                                            11
+photographic process                                 10
+statuette                                            10
+oil on panel                                         10
+gum bichromate print                                 10
+offset lithograph                                    10
+marble                                                9
+seating                                               9
+needlework (visual works)                             9
+container                                             9
+silver-dye bleach print                               9
+matrix                                                9
+monotype                                              8
+salted paper print                                    8
+fiber-tipped pen                                      8
+zincograph                                            8
+case furniture                                        8
+black-and-white photography                           8
+installation                                          8
+miniature painting                                    7
+daguerreotype                                         7
+dish (vessel)                                         7
+masks                                                 7
+chair                                                 7
+woodblock                                             7
+architectural drawing                                 7
+time-based works                                      7
+pitcher (vessel)                                      6
+vase                                                  6
+relief etching                                        6
+costume - weaving                                     6
+architecture                                          6
+ear ornament                                          5
+oil paintings (visual works)                          5
+porcelain                                             5
+bust/head                                             5
+tempera                                               5
+fiber art                                             5
+palladium print                                       5
+conté crayon                                          5
+medal                                                 5
+needlework - quilt                                    5
+necklace                                              4
+ring (jewelry)                                        4
+jade                                                  4
+platinum print                                        4
+ceramics                                              4
+photogravure                                          4
+accessory - paper design                              4
+personal grooming / hygiene / cosmetic container      4
+metalwork                                             4
+weaving - velvet                                      4
+mixed media                                           4
+ball-point pen                                        4
+video art                                             4
+embroidery                                            4
+time based media                                      4
+lacquer                                               3
+ink and wash                                          3
+glass                                                 3
+kente                                                 3
+lamp (lighting device)                                3
+picture frame                                         3
+presentation drawing                                  3
+mixed media/collage                                   3
+screen printing units                                 3
+lithotint                                             3
+garment                                               3
+textile working equipment                             3
+pendant (jewelry)                                     2
+stuccowork                                            2
+oil on paper                                          2
+wax portrait                                          2
+incense burner                                        2
+relief                                                2
+duck decoy                                            2
+cyanotype                                             2
+ink with wash                                         2
+bag - weaving                                         2
+oil on board                                          2
+carbon print                                          2
+furniture accessory                                   2
+weaving - carpet                                      2
+letterpress                                           2
+mirror                                                2
+hanging scroll                                        2
+internal dye diffusion transfer print                 2
+wash                                                  2
+brush and ink                                         2
+head covering                                         2
+silkscreen                                            2
+headdress - misc                                      2
+copper plate                                          2
+weaving - coverlet                                    2
+asian art                                             2
+industrial design                                     2
+archival material                                     2
+photogram                                             2
+soft-ground etching                                   1
+bracelet (jewelry)                                    1
+large scale                                           1
+statue                                                1
+calligraphy                                           1
+chaise longue                                         1
+stoneware                                             1
+ewer (vessel)                                         1
+mosaic                                                1
+lacquerware                                           1
+album/sketchbook                                      1
+liturgical                                            1
+rhinocerous horn                                      1
+sari (garment)                                        1
+amphora                                               1
+costume - embroidery                                  1
+box                                                   1
+intaglio                                              1
+dye imbibition print                                  1
+cabinet card (albumen)                                1
+gum bichromate over platinum print                    1
+satista (platinum and silver) print                   1
+waistcoat (garment)                                   1
+needle cases                                          1
+sewing baskets                                        1
+sampler                                               1
+teapot                                                1
+accessories (object genre)                            1
+printing blocks (printing surfaces)                   1
+oil on copper                                         1
+silver                                                1
+Stelae                                                1
+stone                                                 1
+fiber                                                 1
+transfer lithograph                                   1
+fashion plate                                         1
+chalk and wash                                        1
+oilstick                                              1
+pen and iron gall ink                                 1
+digital print                                         1
+stamp                                                 1
+portfolio                                             1
+weathervane                                           1
+costume accessory                                     1
+scroll                                                1
+ritual objects                                        1
+sarcophagus                                           1
+decorative arts                                       1
+carving                                               1
+needlework - costume                                  1
+bag - needlework                                      1
+21st Century                                          1
+firearm-long gun                                      1
+carte-de-visite (albumen)                             1
+diazotype                                             1
+student work                                          1
+furniture                                             1
+tapestry                                              1
+periodical cover                                      1
+model                                                 1
+dress (garment)                                       1
+Mail art                                              1
+anklet                                                1
+figure                                                1
+paint                                                 1
+bust                                                  1
+basketry                                              1
+table                                                 1
+sign                                                  1
+
+===== ARTWORK STYLES =====
+Unique styles: 149
+
+Top 30 styles:
+style_title
+NaN                                  3978
+Japanese (culture or style)           267
+21st Century                          236
+20th Century                          205
+bauhaus                               126
+Modernism                             125
+19th century                          120
+roman (ancient, style or period)       79
+contemporary                           57
+Cubism                                 56
+Impressionism                          51
+Chinese (culture or style)             45
+Arts and Crafts Movement               42
+Post-Impressionism                     37
+avant-garde                            35
+greek                                  33
+Folk Art                               33
+byzantine                              31
+17th Century                           29
+imperial (roman)                       26
+showa                                  26
+Surrealism                             26
+Pop Art                                24
+18th Century                           21
+nazca                                  20
+geometric                              19
+New Bauhaus (Institute of Design)      16
+syrian                                 16
+hellenistic                            14
+archaic (greek)                        14
+Name: count, dtype: int64
+
+===== ARTWORK TYPES =====
+artwork_type_title
+Print                      1512
+Photograph                 1439
+Drawing and Watercolor     1294
+Textile                     603
+Painting                    257
+Vessel                      167
+Sculpture                   144
+Book                        117
+Costume and Accessories     114
+Coin                         95
+Design                       57
+Graphic Design               46
+Decorative Arts              37
+Coverings and Hangings       35
+Metalwork                    26
+Ceramics                     22
+Architectural Drawing        22
+Mixed Media                  22
+Religious/Ritual Object      20
+Architectural fragment       17
+Furnishings                  14
+Furniture                    13
+non-art                      12
+Film, Video, New Media       10
+Time Based Media              9
+Mask                          8
+Model                         8
+Miniature Painting            7
+Installation                  7
+Funerary Object               6
+Medals                        5
+Audio-Video                   2
+Archives (groupings)          2
+NaN                           1
+Arms                          1
+Basketry                      1
+
+===== CLASSIFICATION LABEL CONSISTENCY =====
+Empty DataFrame
+Columns: [original, normalized]
+Index: []
+
+Labels with leading or trailing whitespace: 0
+
+===== AGENT TYPES =====
+agent_type_title
+Individual              1378
+Culture                   45
+Corporate Body            30
+Unknown                   13
+NaN                        6
+School                     3
+Artist Collaborative       1
+Couple                     1
+Organization               1
+
+Is artist:
+is_artist
+True    1478
+Name: count, dtype: int64
+
+===== EXHIBITION DATE COVERAGE =====
+Earliest exhibition: 1893-01-01 06:00:00+00:00
+Latest exhibition: 2027-06-19 05:00:00+00:00
+
+Exhibitions by decade:
+aic_start_at
+1890.0      4
+1900.0     12
+1910.0     51
+1920.0     26
+1930.0     59
+1940.0     78
+1950.0     53
+1960.0     48
+1970.0      9
+1980.0     10
+1990.0      8
+2000.0    171
+2010.0    274
+2020.0    189
+NaN         8
+Name: count, dtype: int64
+
+===== EXHIBITION ARTWORK REFERENCES =====
+Empty artwork lists: 820
+Nonempty artwork lists: 180
+Total artwork references: 6436
+Unique referenced artworks: 6152
+
+===== MULTIPLE ARTISTS =====
+Artworks with multiple artist IDs: 160
+Artworks with no artist IDs: 368
+
+Cleaning inspection complete.
