@@ -1,4 +1,3 @@
-
 import pandas as pd
 import requests
 import ast
@@ -8,7 +7,6 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 BASE_URL = "https://api.artic.edu/api/v1"
-
 HEADERS = {
     "User-Agent": "IS477-Student-Research/1.0",
     "Accept": "application/json"
@@ -16,7 +14,6 @@ HEADERS = {
 
 results_folder = Path("results")
 results_folder.mkdir(exist_ok=True)
-
 session = requests.Session()
 session.headers.update(HEADERS)
 
@@ -64,56 +61,44 @@ comparisons = []
 source_records = []
 errors = []
 report = []
-
 verification_time = datetime.now(
     timezone.utc
 ).isoformat()
-
 
 def log(message):
     print(message)
     report.append(str(message))
 
-
 def normalize(value, field):
     if isinstance(value, list):
         return sorted(value)
-
     if value is None or pd.isna(value):
         return None
-
     if field in ["artist_ids", "artwork_ids"]:
         return sorted(ast.literal_eval(str(value)))
-
     if field in [
         "id", "artist_id", "birth_date",
         "death_date", "date_start", "date_end"
     ]:
         return int(value)
-
     return str(value).strip()
 
 
-log("===== SOURCE ACCURACY VERIFICATION =====")
+log("SOURCE ACCURACY VERIFICATION")
 log(f"Verification time: {verification_time}")
 log("Sample size: 5 records per input dataset")
 log("Sampling random seed: 477")
 
 for dataset in datasets:
-
     df = pd.read_csv(dataset["path"])
-
     sample = df.sample(
         n=min(5, len(df)),
         random_state=477
     )
-
-    log(f"\n===== {dataset['name']} =====")
+    log(f"\{dataset['name']}")
 
     for _, row in sample.iterrows():
-
         record_id = int(row["id"])
-
         url = (
             f"{BASE_URL}/"
             f"{dataset['endpoint']}/{record_id}"
@@ -124,22 +109,17 @@ for dataset in datasets:
                 url,
                 timeout=60
             )
-
             response.raise_for_status()
-
             source = response.json()["data"]
 
         except (requests.RequestException, ValueError, KeyError) as error:
-
             errors.append({
                 "dataset": dataset["name"],
                 "record_id": record_id,
                 "source_url": url,
                 "error": str(error)
             })
-
             log(f"Record {record_id}: request failed")
-
             time.sleep(0.5)
             continue
 
@@ -159,7 +139,6 @@ for dataset in datasets:
         checked_fields = 0
 
         for field in dataset["fields"]:
-
             if field not in source or field not in row.index:
                 comparisons.append({
                     "dataset": dataset["name"],
@@ -173,13 +152,11 @@ for dataset in datasets:
                 continue
 
             local_value = normalize(row[field], field)
-
             source_value = normalize(
                 source[field], field
             )
 
             match = local_value == source_value
-
             checked_fields += 1
             record_matches += int(match)
 
@@ -192,16 +169,13 @@ for dataset in datasets:
                 "match": match,
                 "source_url": url
             })
-
         log(
             f"Record {record_id}: "
             f"{record_matches}/{checked_fields} "
             "available fields matched"
         )
-
         time.sleep(0.5)
 
-# Save detailed comparison results
 comparison_df = pd.DataFrame(
     comparisons,
     columns=[
@@ -227,13 +201,11 @@ pd.DataFrame(
     index=False
 )
 
-# Preserve the source evidence used for verification
 with open(
     results_folder / "accuracy_source_records.json",
     "w",
     encoding="utf-8"
 ) as file:
-
     json.dump(
         source_records,
         file,
@@ -241,25 +213,19 @@ with open(
         ensure_ascii=False
     )
 
-# Calculate verification statistics
 total_fields = len(comparison_df)
-
 matched_fields = int(
     comparison_df["match"].eq(True).sum()
 )
-
 mismatched_fields = int(
     comparison_df["match"].eq(False).sum()
 )
-
 unavailable_fields = int(
     comparison_df["match"].isna().sum()
 )
-
 checked_fields = matched_fields + mismatched_fields
 
-log("\n===== VERIFICATION SUMMARY =====")
-
+log("\nVERIFICATION SUMMARY")
 log("Records requested: 20")
 log(f"Records retrieved: {len(source_records)}")
 log(f"Failed requests: {len(errors)}")
@@ -274,22 +240,18 @@ if checked_fields:
         "Field agreement rate: "
         f"{matched_fields / checked_fields * 100:.2f}%"
     )
-
 log(
     "\nThis assessment measures agreement with "
     "the museum API at verification time."
 )
-
 log(
     "It does not independently establish the "
     "historical accuracy of museum records."
 )
-
 log("Original datasets were not modified.")
 
 (results_folder / "accuracy_verification.txt").write_text(
     "\n".join(report) + "\n",
     encoding="utf-8"
 )
-
 print("\nSource accuracy verification complete.")
