@@ -1,12 +1,9 @@
-
 import pandas as pd
 import json
 from pathlib import Path
 
 results_folder = Path("results")
 results_folder.mkdir(exist_ok=True)
-
-# Load integrated datasets
 artwork_links = pd.read_csv(
     "data/integrated/exhibition_artworks.csv"
 )
@@ -15,32 +12,26 @@ integrated = pd.read_csv(
     "data/integrated/integrated_data.csv"
 )
 
-# Load cleaned source datasets
 artworks = pd.read_csv("data/cleaned/artworks.csv")
 agents = pd.read_csv("data/cleaned/agents.csv")
 exhibitions = pd.read_csv("data/cleaned/exhibitions.csv")
 
 report = []
 
-
 def log(message):
     print(message)
     report.append(str(message))
-
 
 def missing_summary(df, columns):
     for column in columns:
         missing = df[column].isna().sum()
         percentage = missing / len(df) * 100
-
         log(
             f"{column}: {missing} missing "
             f"({percentage:.2f}%)"
         )
 
-
-log("===== POST-INTEGRATION QUALITY ASSESSMENT =====")
-
+log("POST-INTEGRATION QUALITY ASSESSMENT")
 log(f"Exhibition-artwork rows: {len(artwork_links)}")
 log(f"Integrated rows: {len(integrated)}")
 
@@ -48,13 +39,7 @@ matched = integrated[
     integrated["fully_matched"].eq(True)
 ].copy()
 
-
-# ==========================================
-# STEP 1: COMPLETENESS
-# ==========================================
-
-log("\n===== COMPLETENESS =====")
-
+log("\nCOMPLETENESS")
 log("\nExhibition-artwork dataset:")
 
 missing_summary(
@@ -70,7 +55,6 @@ missing_summary(
 )
 
 log("\nIntegrated artist dataset:")
-
 missing_summary(
     integrated,
     [
@@ -85,7 +69,6 @@ missing_summary(
 )
 
 log("\nFully matched dataset:")
-
 missing_summary(
     matched,
     [
@@ -117,13 +100,7 @@ log(
     f"{matched['artwork_id'].nunique() / len(artworks) * 100:.2f}%"
 )
 
-
-# ==========================================
-# STEP 2: CONSISTENCY
-# ==========================================
-
-log("\n===== CONSISTENCY =====")
-
+log("\nCONSISTENCY")
 log(
     "Duplicate exhibition-artwork pairs: "
     f"{artwork_links.duplicated(['exhibition_id', 'artwork_id']).sum()}"
@@ -160,21 +137,14 @@ log(
 )
 
 log("\nArtwork category frequencies:")
-
 log(
     artwork_links["artwork_category"]
     .value_counts(dropna=False)
     .to_string()
 )
 
-
-# ==========================================
-# STEP 3: ACCURACY AND RELATIONSHIP VALIDITY
-# ==========================================
-
 log("\n===== ACCURACY AND RELATIONSHIP VALIDITY =====")
 
-# Construct expected exhibition-artwork relationships
 expected_artwork_links = {
     (int(row.id), int(artwork_id))
     for row in exhibitions.itertuples()
@@ -198,7 +168,6 @@ log(
     f"{len(expected_artwork_links - actual_artwork_links)}"
 )
 
-# Construct expected artwork-artist relationships
 expected_artist_links = {
     (int(row.id), int(artist_id))
     for row in artworks.itertuples()
@@ -226,7 +195,6 @@ log(
     f"{len(expected_artist_links - actual_artist_links)}"
 )
 
-# Verify matched agent identifiers exist in source data
 source_agent_ids = set(agents["id"])
 
 log(
@@ -234,7 +202,6 @@ log(
     f"{len(set(matched['artist_id']) - source_agent_ids)}"
 )
 
-# Chronological plausibility
 log(
     "Artwork start year after end year: "
     f"{(artwork_links['date_start'] > artwork_links['date_end']).sum()}"
@@ -267,13 +234,7 @@ log(
     "not independent real-world accuracy."
 )
 
-
-# ==========================================
-# STEP 4: TIMELINESS
-# ==========================================
-
-log("\n===== TIMELINESS =====")
-
+log("\nTIMELINESS")
 timestamp_columns = [
     "exhibition_source_updated_at",
     "exhibition_updated_at",
@@ -293,7 +254,6 @@ for column in timestamp_columns:
         format="mixed",
         utc=True
     )
-
     log(f"\n{column}")
     log(f"Earliest: {dates.min()}")
     log(f"Latest: {dates.max()}")
@@ -313,24 +273,17 @@ log(
     f"{artwork_links.loc[artwork_links['exhibition_year'].isna(), 'exhibition_id'].nunique()}"
 )
 
-
-# ==========================================
-# STEP 5: INVESTIGATE UNMATCHED ARTISTS
-# ==========================================
-
-log("\n===== UNMATCHED ARTIST INVESTIGATION =====")
+log("\nUNMATCHED ARTIST INVESTIGATION")
 
 unmatched = integrated[
     integrated["artist_id"].notna()
     & integrated["agent_match"].eq("left_only")
 ].copy()
-
 missing_artist_ids = sorted(
     unmatched["artist_id"].astype(int).unique()
 )
 
 log(f"Unmatched artist relationship rows: {len(unmatched)}")
-
 log(
     "Unique unmatched artist IDs: "
     f"{len(missing_artist_ids)}"
@@ -352,16 +305,9 @@ pd.DataFrame({
     results_folder / "missing_artist_ids.csv",
     index=False
 )
-
 log("\nMissing artist IDs:")
 log(missing_artist_ids)
-
-
-# ==========================================
-# STEP 6: HISTORICAL ANALYSIS ELIGIBILITY
-# ==========================================
-
-log("\n===== HISTORICAL ANALYSIS ELIGIBILITY =====")
+log("\nHISTORICAL ANALYSIS ELIGIBILITY")
 
 historical_artworks = artwork_links[
     artwork_links["artwork_match"].eq("both")
@@ -399,19 +345,10 @@ log(
     f"{individual_artists['artist_id'].nunique()}"
 )
 
-
-# ==========================================
-# STEP 7: SAVE REPORT
-# ==========================================
-
 log("\nPost-integration quality assessment complete.")
-
 report_file = results_folder / "post_integration_quality.txt"
-
 report_file.write_text(
     "\n".join(report) + "\n",
     encoding="utf-8"
 )
-
 print(f"\nReport saved to {report_file}")
-
