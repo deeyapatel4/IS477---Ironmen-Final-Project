@@ -321,13 +321,18 @@ One of the main challenges was determining how to standardize artwork informatio
 
 ### Person 3
 
-**Name:** __________
+**Name:** Saint Luan
 
 **Project Responsibilities and Contributions:**
 
-[Insert individual contributions]
+- Reviewed data against all four quality dimensions (accuracy, completeness, timeliness, and consistency) 
+- Examined duplicate records, missing values, and relationship completeness 
+- Revised record linkage strategy from integration challenges 
+- Reviewed relationships between agents, artworks, and exhibitions 
+- Reviewed integration results, data quality from pre- and post-integration, and documented any limitations remaining 
 
-**Final Report Contributions:** Data Quality, Data Integration, Challenges, and final report review.
+
+**Final Report Contributions:** Data Integration, Data Quality, Data Quality and Integration Challenges, and final report review. 
 
 ### Person 4
 
