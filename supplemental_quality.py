@@ -27,7 +27,7 @@ log("SUPPLEMENTAL DATA QUALITY")
 log(f"Original agent records: {len(original)}")
 log(f"Supplemental agent records: {len(supplemental)}")
 log(f"Combined agent records: {len(combined)}")
-log("\n===== COMPLETENESS =====")
+log("\nCOMPLETENESS")
 
 for column in [
     "id",
