@@ -143,7 +143,7 @@ log(
     .to_string()
 )
 
-log("\n===== ACCURACY AND RELATIONSHIP VALIDITY =====")
+log("\nACCURACY AND RELATIONSHIP VALIDITY")
 
 expected_artwork_links = {
     (int(row.id), int(artwork_id))
