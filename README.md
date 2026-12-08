@@ -18,7 +18,7 @@
 |---|---|---|
 | Person 1 | Jodi Domingo | Summary, Data Cleaning |
 | Person 2 | __________ | Data Profile, Reproducing |
-| Person 3 | __________ | Data Quality, Data Integration |
+| Person 3 | Saint Luan | Data Quality, Data Integration |
 | Person 4 | __________ | Findings, Future Work |
 | Everyone | All members | Challenges, Individual Contributions |
 
