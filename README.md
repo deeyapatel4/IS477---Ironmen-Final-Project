@@ -711,9 +711,12 @@ One of the main challenges was determining how to standardize artwork informatio
 
 ### Data Acquisition and Reproducibility Challenges
 
-**Person 2 | Name: __________**
+**Person 2 | Name: Deeya Patel**
 
-[Insert completed writing]
+One of our biggest challenges was collecting data that could be meaningfully integrated. We initially collected 200 records from each API endpoint independently, but there was not enough overlap between the datasets to support our research question. To address this, we redesigned our acquisition process around existing relationships between exhibitions, artworks, and agents. This taught us that the relationships between records were more important than simply collecting a larger amount of data.
+
+Another challenge was ensuring that our results could be reproduced even if the museum's API changed. We addressed this by preserving the original and expanded datasets, documenting software dependencies, and using SHA-256 checksums to verify data integrity. Our automated workflow uses preserved data snapshots rather than making new API requests. Although this required additional organization and testing, it made our project more transparent, consistent, and reproducible.
+
 
 ### Data Quality and Integration Challenges
 
