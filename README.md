@@ -428,7 +428,7 @@ The cleaned datasets are stored in the `data/cleaned/` directory. The cleaning s
 
 ## Data Integration
 
-**Person 3 | Name: Saint Luan**
+**Saint Luan**
 
 Originally, data integration attempts were unsuccessful for most records because of how the datasets were downloaded independently. In order to fix this issue, we connected data from the three datasets with shared identifiers. 
 
@@ -556,7 +556,7 @@ Another challenge was ensuring that our results could be reproduced even if the 
 
 ### Data Quality and Integration Challenges
 
-**PSaint Luan**
+**Saint Luan**
 
 Data quality had minimum issues as accuracy, timeliness, and consistency achieved a 5/5. The only problems were that some important values were missing from fields such as exhibition artwork references and artwork styles. This makes it difficult to compare artwork styles across exhibitions due to so many missing values. We were able to work around this issue by comparing different fields such as artwork category, artists by decade, and the birth period of the artists. 
 
@@ -572,7 +572,7 @@ I think that the biggest challenge I faced through the analytics and interpretat
 
 ## Reproducing
 
-**Deeya Patel **
+**Deeya Patel**
 
 We designed our project so that other researchers can reproduce our data curation process and analytical findings without manually modifying the datasets or Python scripts.
 
