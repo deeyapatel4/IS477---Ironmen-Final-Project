@@ -743,7 +743,7 @@ These values provide reference points for identifying potential differences in r
 - Organized the final report template and coordinated the distribution of writing responsibilities.
 - Contributed to the project plan, status report, and final project documentation.
 
-**Final Report Contributions:** Summary, Data Cleaning, Data Cleaning and Classification Challenges, and final report review.
+**Final Report Contributions:** Summary, Data Cleaning, Data Cleaning and Classification Challenges
 
 ### Deeya Patel
 
@@ -757,7 +757,7 @@ These values provide reference points for identifying potential differences in r
 - Explained how our project followed the data lifecycle and applied FAIR data principles to improve accessibility, transparency, and reusability.
 
 
-**Final Report Contributions:** Data Profile, Reproducing, Challenges, and final report review.
+**Final Report Contributions:** Data Profile, Reproducing, Challenges
 
 ### Saint Luan
 
@@ -770,7 +770,7 @@ These values provide reference points for identifying potential differences in r
 - Reviewed integration results, data quality from pre- and post-integration, and documented any limitations remaining 
 
 
-**Final Report Contributions:** Data Integration, Data Quality, Data Quality and Integration Challenges, and final report review. 
+**Final Report Contributions:** Data Integration, Data Quality, Data Quality and Integration Challenges 
 
 ### Rachel Tseng
 
@@ -781,7 +781,7 @@ These values provide reference points for identifying potential differences in r
 - Assessed the historical exhibition coverage and limitations that could affect the interpretation of results.
 - Identified different and new opportunities for data collection, ways to improve classification, and future research.
 
-**Final Report Contributions:** Findings, Future Work, Challenges, and final report review.
+**Final Report Contributions:** Findings and Associated Challenges, Future Work
 
 ---
 
