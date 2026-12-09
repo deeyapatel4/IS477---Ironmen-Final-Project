@@ -62,15 +62,16 @@ The project emphasizes transparency and reproducibility through preserved source
 
 **Person 3 | Name: Saint Luan**
 
-###Initial Data Quality 
+### Initial Data Quality 
 
 The original data acquisition came from 200 records from each of the three API endpoints. We examined each dataset for duplicate records, missing values, and variables. From the first integration attempt, the datasets did not have sufficient overlap to create visualizations to answer our key question. Out of the 200 exhibitions, 157, or over 75%, exhibitions had empty artwork identifier lists. The remaining 43 exhibitions were not extremely helpful either as only three exhibitions could be connected to artwork records. These findings show that the individual datasets were not sufficient to base our question on. We needed to ensure the datasets that we are using have the required relationships to provide meaningful connections between agents, artworks, and exhibitions. The acquisition process was redesigned to collect records that are related with museum provided identifiers. 
 
-###Accuracy Before Integration 
+### Accuracy Before Integration 
 
 We evaluated accuracy by checking for chronological integrity rule violations (checking if data fields had semantic errors such as agent birth years coming after agent death years or exhibition end dates starting before start dates) and comparing with the original museum’s API. There were no records that violated chronological integrity rules. Additionally, there was no mismatch between the datasets and the original museum’s API. The chart below confirms this result with mismatched fields having a value of 0. Therefore, the grade for accuracy is a 5/5. 
 
 | Accuracy Verification Measure| Result| 
+| --- | --- |
 | Records requested| 20| 
 | Records retrieved| 20| 
 | Fields compared| 110| 
@@ -81,11 +82,12 @@ We evaluated accuracy by checking for chronological integrity rule violations (c
 
 This does not, however, establish that the museum’s original data is error-free or that every record is historically accurate. 
 
-###Completeness Before Integration
+### Completeness Before Integration
 
 Looking at completeness, this dimension was assessed by looking at missing values found in key variables. The chart below shows the number of missing values per variable that is important to answering our research question. 
 
 | Quality Issue | Missing Records|  Percentage| 
+|---|---|---|
 | Artwork artist references | 368| 5.98%| 
 | Artwork classifications| 200| 3.25% | 
 | Artwork styles| 3,978| 64.66%| 
@@ -99,19 +101,20 @@ Looking at completeness, this dimension was assessed by looking at missing value
 
 The chart shows some concerns as 82% of exhibitions do not have any artwork references, making it difficult to connect artworks to exhibitions. Additionally, missing 64.66% of artwork styles means that we cannot rely on the artwork style value to categorize each artwork. Therefore, the grade for completeness is a 3/5 due to important variables having high percentages of missing records. 
 
-###Timeliness Before Integration
+### Timeliness Before Integration
 
 Looking at timeliness, this dimension was assessed with API timestamp fields, along with record and source updates. The datasets were all collected on December 7, 2026. The source records contain metadata update dates spanning multiple periods, which shows that records have been updated continuously. Looking at the specific ID “3829” in agents.csv shows the updated_at variable as “2026-12-06T23:41:27-06:00,” highlighting how data has been updated within the last few days, and that the delay between real-world and in the database is short. The grade for timeliness is a 5/5 because there is strong indication that updates occur very frequently. 
 
-###Consistency Before Integration 
+### Consistency Before Integration 
 
 Regarding the consistency dimension, we identified no violations in regards to schema or semantic rules. For example, dates always capture dates, for every record, in the same way. Birth dates and death dates for agents are all only in YYYY format. Exhibition_year and Exhibition_decade are also all in YYYY format. The grade for consistency would be a 5/5 due to being very consistent. 
 
-###Post-Integration Data Quality 
+### Post-Integration Data Quality 
 
 After integrating the datasets together, we reviewed the datasets with the same four dimensions of data quality (accuracy, completeness, consistency, and timeliness). Accuracy was achieved because there were no missing or unexpected relationship combinations that occurred. Consistency was met because there were no violations of schema or semantic rules in exhibition-artwork combinations nor in exhibition-artwork-artist combinations. Completeness was high, but not perfect. There was a 100% match rate for exhibition-artwork relationships, but only a 94.39% match rate for relationships that matched across all three datasets. Additionally, missing information remained, as shown in the chart below. 
 
 | Remaining Quality Issue | Count| 
+|---|---|
 | Exhibition-artwork relationships missing classification| 208| 
 | Exhibition-artwork relationships missing style| 4,138| 
 | Integrated rows missing artist identifiers| 375| 
@@ -122,14 +125,14 @@ After integrating the datasets together, we reviewed the datasets with the same 
 The most concerning values here are the exhibition-artwork relationships missing classification and the exhibition-artwork relationships missing style because we would need another way to classify these artworks. Timeliness does not change as post-integration data still relies on the original museum’s API for up-to-date information. Therefore the final grades for data quality post integration are as follows: Accuracy (5/5), Completeness (4/5), Consistency (5/5), and Timeliness (5/5). 
 
 Supporting files:
-data_quality.py
-data_quality_results.txt
-data_quality_linked.py
-data_quality_linked_results.txt
-results/supplemental_quality.txt
-results/accuracy_verification.txt
-results/accuracy_comparisons.csv
-results/post_integration_quality.txt
+- [](data_quality.py)
+- [](data_quality_results.txt)
+- [](data_quality_linked.py)
+- [](data_quality_linked_results.txt)
+- [](results/supplemental_quality.txt)
+- [](results/accuracy_verification.txt)
+- [](results/accuracy_comparisons.csv)
+- [](results/post_integration_quality.txt)
 
 
 ---
@@ -256,19 +259,20 @@ The cleaned datasets are stored in the `data/cleaned/` directory. The cleaning s
 
 Originally, data integration attempts were unsuccessful for most records because of how the datasets were downloaded independently. In order to fix this issue, we connected data from the three datasets with shared identifiers. 
 
-###Artwork and Exhibition Integration 
+### Artwork and Exhibition Integration 
 
 The first step was to connect the artworks and exhibitions datasets together. We expanded the artwork_ids field, found in the exhibitions dataset, by creating each exhibition-artwork relationship as a single row. We avoided duplicate records by checking for repeated exhibition-artwork combinations. We then joined the expanded exhibitions records with the cleaned artworks dataset by connecting the artwork identifiers. We used a left join to preserve the expanded relationships when artwork information was missing. In the end, we were able to achieve 6,436 unique exhibition-artwork relationships and these relationships were all matched to artwork records. 
 
 This dataset is stored in data/integrated/exhibition_artworks.csv. 
 
-###Agent and Artwork Integration
+### Agent and Artwork Integration
 
 The second step was connecting artwork records with agent records. Since some artworks had multiple artists, the artist identifier lists were expanded into single relationship rows (each row contained one artist). The expanded records were then joined with the cleaned agents dataset with agent identifiers. We used join validation to ensure each identifier matched one agent record. During integration, 74 missing secondary artists records were found and a supplemental acquisition found 74 additional agent records, solving this issue. Records that didn’t have artist identifiers were preserved. 
 
-###Final Integration Results
+### Final Integration Results
 
 | Measure | Result |
+|---|---|
 | Unique exhibition-artwork relationships | 6,436 | 
 | Matched exhibition-artwork relationships | 6,436 | 
 | Exhibitions with matched artworks | 180 |
@@ -282,13 +286,14 @@ The second step was connecting artwork records with agent records. Since some ar
 | Fully matched relationship rate | 94.39% | 
 
 The final integrated dataset is stored in data/integrated/integrated_data.csv. The 94.39% match rate does not refer to all exhibitions, instead it refers to the integrated relationship rows. Out of the 1,000 exhibitions, and 180 exhibitions containing artwork references, 176 of them have at least one fully matched agent-artwork-exhibition relationship. The integration process has greatly aided in being able to use the datasets to solve our research question. 
+
 Supporting files:
-download_linked_data.py 
-download_missing_agents.py
-integrate_data.py
-results/integration_results.txt
-data/integrated/exhibition_artworks.csv
-data/integrated/integrated_data.csv 
+- [](download_linked_data.py) 
+- [](download_missing_agents.py)
+- [](integrate_data.py)
+- [](results/integration_results.txt)
+- [](data/integrated/exhibition_artworks.csv)
+- [](data/integrated/integrated_data.csv)
 
 
 ---
