@@ -229,169 +229,6 @@ Because our analysis depends on the information available through the museum's A
 - [Data License](DATA_LICENSE.md)
 - [Software License](LICENSE)
 
-## Reproducing
-
-We designed our project so that other researchers can reproduce our data curation process and analytical findings without manually modifying the datasets or Python scripts.
-
-The repository contains the preserved source data, software dependencies, processing scripts, documentation, and generated results needed to repeat our workflow.
-
-### Software Requirements
-
-The project was developed and tested using Python 3.14.2 in GitHub Codespaces.
-
-The primary Python libraries used were:
-
-- **pandas:** Data processing, cleaning, integration, and analysis.
-- **Requests:** Retrieving records from the museum API.
-- **Matplotlib:** Generating visualizations.
-
-The exact package versions are documented in [requirements.txt](requirements.txt). We recommend using a Python virtual environment to prevent conflicts with other installed packages.
-
-### Reproduction Instructions
-
-After the final project release has been created, follow the steps below to reproduce our results.
-
-#### Step 1: Clone the repository
-
-```bash
-git clone https://github.com/deeyapatel4/IS477---Ironmen-Final-Project.git
-```
-
-#### Step 2: Enter the project directory
-
-```bash
-cd IS477---Ironmen-Final-Project
-```
-
-#### Step 3: Check out the final project release
-
-```bash
-git checkout final-project
-```
-
-#### Step 4: Create a Python virtual environment
-
-```bash
-python -m venv .venv
-```
-
-#### Step 5: Activate the virtual environment
-
-For macOS and Linux:
-
-```bash
-source .venv/bin/activate
-```
-
-For Windows PowerShell:
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-#### Step 6: Install the required dependencies
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-#### Step 7: Run the automated workflow
-
-```bash
-python run_all.py
-```
-
-All commands related to the workflow should be executed from the root directory of the repository.
-
-### Data Integrity Verification
-
-To ensure that researchers reproduce our results using the same source data, we use SHA-256 checksums to verify that the preserved input files have not changed.
-
-The checksum manifests are stored in:
-
-- [Linked Data Checksums](data/linked/checksums.sha256)
-- [Supplemental Data Checksums](data/supplemental/checksums.sha256)
-
-The verification process is implemented in [verify_data.py](verify_data.py).
-
-Before cleaning and integration begin, the workflow compares the source files against their expected checksums. This helps identify unintended changes to the input data.
-
-It is important to distinguish data integrity from data accuracy. While checksums confirm that files have not changed, they do not establish whether the original museum records are historically accurate.
-
-### Automated Workflow
-
-We divided our workflow into separate Python scripts, with each script responsible for a specific stage of the data curation process.
-
-The `run_all.py` script coordinates these stages in the correct order.
-
-| Stage | Script | Purpose |
-|---|---|---|
-| 1 | `verify_data.py` | Verify preserved source data |
-| 2 | `data_quality_linked.py` | Assess expanded source data quality |
-| 3 | `supplemental_quality.py` | Assess supplemental agent data |
-| 4 | `inspect_cleaning.py` | Identify cleaning requirements |
-| 5 | `clean_data.py` | Clean and standardize datasets |
-| 6 | `integrate_data.py` | Integrate exhibition, artwork, and agent records |
-| 7 | `post_integration_quality.py` | Assess integrated data quality |
-| 8 | `analyze_data.py` | Generate analytical results and visualizations |
-
-Separating the workflow into individual scripts makes it easier to understand, troubleshoot, and reuse specific stages without combining the entire process into one script.
-
-The default workflow uses preserved data snapshots instead of downloading new records from the museum API. We made this decision because the API may change over time, and newly acquired records could produce different results.
-
-Our original acquisition procedures are available in:
-
-- [Initial Data Acquisition](download_data.py)
-- [Linked Data Acquisition](download_linked_data.py)
-- [Supplemental Agent Acquisition](download_missing_agents.py)
-
-Live data acquisition and live source accuracy verification are separate from the default reproduction workflow.
-
-Researchers interested in collecting updated museum records can use these scripts. However, newly acquired data should be treated as a new dataset version rather than an exact reproduction of our original results.
-
-### Reproducibility Testing
-
-To evaluate reproducibility, we tested the workflow using a fresh clone of the GitHub repository and a newly created Python virtual environment in GitHub Codespaces.
-
-After installing the required dependencies, we executed the automated workflow. All eight stages completed successfully, and rerunning the workflow did not produce unexpected changes to tracked repository files.
-
-This test was important because a workflow that runs in its original development environment may not necessarily work in a new environment. Testing a fresh clone provided evidence that our results could be reproduced using the documented dependencies and preserved input data.
-
-### Expected Outputs
-
-A successful workflow execution produces or regenerates the cleaned datasets, integrated datasets, data quality reports, analytical summaries, and five visualizations.
-
-The principal integrated datasets are:
-
-- [Exhibition-Artwork Relationships](data/integrated/exhibition_artworks.csv)
-- [Integrated Dataset](data/integrated/integrated_data.csv)
-
-Analytical summaries and visualizations are stored in:
-
-- [Analysis Results](results/analysis/)
-- [Visualizations](results/figures/)
-
-Researchers can use the following values to confirm that their reproduced results are consistent with ours.
-
-| Metric | Expected Result |
-|---|---:|
-| Total integrated relationship rows | 6,687 |
-| Fully matched relationships | 6,312 |
-| Historical exhibition-artwork relationships | 6,433 |
-| Historical exhibitions with matched artworks | 179 |
-| Generated visualizations | 5 |
-
-These values provide reference points for identifying potential differences in reproduced results.
-
-### Supporting Files
-
-- [Software Dependencies](requirements.txt)
-- [Automated Workflow](run_all.py)
-- [Data Integrity Verification](verify_data.py)
-- [Integrity Verification Results](results/integrity_verification.txt)
-- [Data Dictionary](data_dictionary.md)
-- [Machine-Readable Metadata](metadata.json)
-
 
 ---
 
@@ -736,9 +573,169 @@ Data integration created a few challenges. The first one was that the initial in
 
 ## Reproducing
 
-**Person 2 | Name: __________**
+**Person 2 | Name: Deeya Patel **
 
-[Insert completed Reproducing section]
+We designed our project so that other researchers can reproduce our data curation process and analytical findings without manually modifying the datasets or Python scripts.
+
+The repository contains the preserved source data, software dependencies, processing scripts, documentation, and generated results needed to repeat our workflow.
+
+### Software Requirements
+
+The project was developed and tested using Python 3.14.2 in GitHub Codespaces.
+
+The primary Python libraries used were:
+
+- **pandas:** Data processing, cleaning, integration, and analysis.
+- **Requests:** Retrieving records from the museum API.
+- **Matplotlib:** Generating visualizations.
+
+The exact package versions are documented in [requirements.txt](requirements.txt). We recommend using a Python virtual environment to prevent conflicts with other installed packages.
+
+### Reproduction Instructions
+
+After the final project release has been created, follow the steps below to reproduce our results.
+
+#### Step 1: Clone the repository
+
+```bash
+git clone https://github.com/deeyapatel4/IS477---Ironmen-Final-Project.git
+```
+
+#### Step 2: Enter the project directory
+
+```bash
+cd IS477---Ironmen-Final-Project
+```
+
+#### Step 3: Check out the final project release
+
+```bash
+git checkout final-project
+```
+
+#### Step 4: Create a Python virtual environment
+
+```bash
+python -m venv .venv
+```
+
+#### Step 5: Activate the virtual environment
+
+For macOS and Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+For Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+#### Step 6: Install the required dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+#### Step 7: Run the automated workflow
+
+```bash
+python run_all.py
+```
+
+All commands related to the workflow should be executed from the root directory of the repository.
+
+### Data Integrity Verification
+
+To ensure that researchers reproduce our results using the same source data, we use SHA-256 checksums to verify that the preserved input files have not changed.
+
+The checksum manifests are stored in:
+
+- [Linked Data Checksums](data/linked/checksums.sha256)
+- [Supplemental Data Checksums](data/supplemental/checksums.sha256)
+
+The verification process is implemented in [verify_data.py](verify_data.py).
+
+Before cleaning and integration begin, the workflow compares the source files against their expected checksums. This helps identify unintended changes to the input data.
+
+It is important to distinguish data integrity from data accuracy. While checksums confirm that files have not changed, they do not establish whether the original museum records are historically accurate.
+
+### Automated Workflow
+
+We divided our workflow into separate Python scripts, with each script responsible for a specific stage of the data curation process.
+
+The `run_all.py` script coordinates these stages in the correct order.
+
+| Stage | Script | Purpose |
+|---|---|---|
+| 1 | `verify_data.py` | Verify preserved source data |
+| 2 | `data_quality_linked.py` | Assess expanded source data quality |
+| 3 | `supplemental_quality.py` | Assess supplemental agent data |
+| 4 | `inspect_cleaning.py` | Identify cleaning requirements |
+| 5 | `clean_data.py` | Clean and standardize datasets |
+| 6 | `integrate_data.py` | Integrate exhibition, artwork, and agent records |
+| 7 | `post_integration_quality.py` | Assess integrated data quality |
+| 8 | `analyze_data.py` | Generate analytical results and visualizations |
+
+Separating the workflow into individual scripts makes it easier to understand, troubleshoot, and reuse specific stages without combining the entire process into one script.
+
+The default workflow uses preserved data snapshots instead of downloading new records from the museum API. We made this decision because the API may change over time, and newly acquired records could produce different results.
+
+Our original acquisition procedures are available in:
+
+- [Initial Data Acquisition](download_data.py)
+- [Linked Data Acquisition](download_linked_data.py)
+- [Supplemental Agent Acquisition](download_missing_agents.py)
+
+Live data acquisition and live source accuracy verification are separate from the default reproduction workflow.
+
+Researchers interested in collecting updated museum records can use these scripts. However, newly acquired data should be treated as a new dataset version rather than an exact reproduction of our original results.
+
+### Reproducibility Testing
+
+To evaluate reproducibility, we tested the workflow using a fresh clone of the GitHub repository and a newly created Python virtual environment in GitHub Codespaces.
+
+After installing the required dependencies, we executed the automated workflow. All eight stages completed successfully, and rerunning the workflow did not produce unexpected changes to tracked repository files.
+
+This test was important because a workflow that runs in its original development environment may not necessarily work in a new environment. Testing a fresh clone provided evidence that our results could be reproduced using the documented dependencies and preserved input data.
+
+### Expected Outputs
+
+A successful workflow execution produces or regenerates the cleaned datasets, integrated datasets, data quality reports, analytical summaries, and five visualizations.
+
+The principal integrated datasets are:
+
+- [Exhibition-Artwork Relationships](data/integrated/exhibition_artworks.csv)
+- [Integrated Dataset](data/integrated/integrated_data.csv)
+
+Analytical summaries and visualizations are stored in:
+
+- [Analysis Results](results/analysis/)
+- [Visualizations](results/figures/)
+
+Researchers can use the following values to confirm that their reproduced results are consistent with ours.
+
+| Metric | Expected Result |
+|---|---:|
+| Total integrated relationship rows | 6,687 |
+| Fully matched relationships | 6,312 |
+| Historical exhibition-artwork relationships | 6,433 |
+| Historical exhibitions with matched artworks | 179 |
+| Generated visualizations | 5 |
+
+These values provide reference points for identifying potential differences in reproduced results.
+
+### Supporting Files
+
+- [Software Dependencies](requirements.txt)
+- [Automated Workflow](run_all.py)
+- [Data Integrity Verification](verify_data.py)
+- [Integrity Verification Results](results/integrity_verification.txt)
+- [Data Dictionary](data_dictionary.md)
+- [Machine-Readable Metadata](metadata.json)
+
 
 ---
 
