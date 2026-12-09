@@ -306,15 +306,15 @@ Supporting files:
 
 **Jodi Domingo**
 
-The data cleaning process was designed to address issues identified during the data quality assessments and prepare the three datasets for successful integration. The main objectives were to improve consistency, standardize relevant variables, preserve important source information, and ensure that all cleaning operations could be reproduced. The cleaning process was implemented using Python and the pandas library.
+The data cleaning process addressed issues identified during our data quality assessments and prepared the three datasets for integration. Our main goals were to improve consistency, standardize relevant variables, preserve original information, and ensure that the cleaning process was reproducible. All cleaning operations were performed using Python and the pandas library.
 
 ### Variable Selection and Data Organization
 
-The original API responses contained numerous variables, including administrative metadata, descriptive text, image-related information, and other fields that were not directly relevant to our research question.
+The original API responses contained many variables, including administrative metadata, descriptive text, and image-related information that were not directly relevant to our research question.
 
 The expanded artworks dataset contained 108 columns, the original expanded agents dataset contained 24 columns, and the exhibitions dataset contained 27 columns.
 
-We selected variables that were relevant to artwork representation, artist information, exhibition dates, data integration, and source documentation. This reduced the amount of unnecessary information while making the datasets easier to understand and analyze.
+We selected variables related to artwork representation, artist information, exhibition dates, data integration, and source documentation. Removing unnecessary columns made the datasets easier to understand, manage, and analyze.
 
 The final cleaned datasets had the following dimensions:
 
@@ -324,43 +324,43 @@ The final cleaned datasets had the following dimensions:
 | Agents | 1,552 | 10 |
 | Exhibitions | 1,000 | 17 |
 
-No source records were removed during cleaning. The original datasets were preserved separately so that researchers could access information that was not included in the cleaned datasets.
+No source records were removed during cleaning. We preserved the original datasets separately to maintain access to information that was not included in the cleaned versions.
 
 ### Identifier and Data Type Standardization
 
-The datasets were connected using unique identifiers provided by the museum. Therefore, consistent identifier formats were necessary for successful integration.
+Since the datasets were connected using unique identifiers provided by the museum, consistent data types were important for successful integration.
 
-Relevant identifiers were standardized using nullable integer data types. This allowed identifiers to be compared consistently across datasets while preserving missing values.
+We converted relevant identifiers and year fields into nullable integers. This allowed numerical values to be stored consistently while preserving missing information. These fields included artwork identifiers, artist identifiers, artwork creation years, and agent birth and death years.
 
-Relevant year fields, including artwork creation years and agent birth and death years, were also standardized using nullable integer data types.
-
-Text fields were standardized by removing unnecessary surrounding whitespace where applicable. These operations improved consistency without changing the original meaning of the records.
+We also removed unnecessary whitespace from text fields where applicable. These operations improved data consistency without changing the meaning of the original records.
 
 ### Standardization of Identifier Lists
 
-The exhibition and artwork datasets contained fields that stored multiple identifiers within individual records. For example, an exhibition could contain several artwork identifiers, while an artwork could be associated with multiple artists.
+The exhibitions and artworks datasets contained fields with multiple identifiers. For example, an exhibition could contain several artworks, and an artwork could be associated with multiple artists.
 
-These identifier lists were converted into consistent JSON arrays so that they could be interpreted and expanded during integration.
+We converted these lists into consistent JSON arrays so they could be processed and expanded during integration.
 
-An important issue identified during the quality assessment was that missing relationships were sometimes represented by empty lists rather than ordinary null values. Standard missing-value checks did not always identify these records.
+One issue identified during our quality assessment was that missing relationships were sometimes represented by empty lists rather than null values. As a result, standard missing-value checks did not always detect them.
 
-To address this issue, additional variables were created to indicate whether records contained valid artwork or artist references. Variables were also created to record the number of identifiers associated with each record.
+To address this issue, we created variables that identified whether a record contained artwork or artist references and counted the number of associated identifiers.
 
-The cleaning results showed that 820 exhibitions lacked artwork references, 368 artworks lacked artist references, and 160 artworks contained multiple artist identifiers.
+Our results showed that:
 
-Identifying these relationships before integration helped ensure that missing information and multiple associations were handled appropriately.
+- 820 exhibitions lacked artwork references.
+- 368 artworks lacked artist references.
+- 160 artworks contained multiple artist identifiers.
+
+Identifying these relationships before integration helped us properly handle missing information and records with multiple associations.
 
 ### Artwork Classification Standardization
 
-The original artworks dataset contained multiple fields describing artwork classifications and artistic styles. However, these fields differed in their level of detail and completeness.
+The artworks dataset contained several fields describing artwork types, classifications, and artistic styles. However, these fields varied in their level of detail and completeness.
 
-The classification field contained 235 distinct nonmissing labels, while the style field contained 149 distinct nonmissing labels. Additionally, 3,978 artworks lacked style information, representing approximately 64.66% of the expanded artworks dataset.
+The classification field contained 235 distinct nonmissing labels, while the style field contained 149. Additionally, 3,978 artworks lacked style information, representing approximately 64.66% of the expanded artworks dataset.
 
-Using artistic styles as the primary analytical variable would therefore have excluded a substantial portion of the collected records.
+Using artistic styles as our main analytical variable would have excluded a large portion of the collected records. Instead, we used the museum's existing `artwork_type_title` field to create a standardized variable called `artwork_category`.
 
-Instead, we used the museum's existing `artwork_type_title` field to create a standardized analytical variable called `artwork_category`.
-
-Examples of these broad categories include:
+Examples of these broader categories include:
 
 - Print
 - Photograph
@@ -369,41 +369,37 @@ Examples of these broad categories include:
 - Painting
 - Sculpture
 
-Only one artwork lacked a broad artwork category. This record was assigned the category Unknown rather than being given an unsupported classification.
+Only one artwork lacked a broad artwork type. We labeled this record as Unknown rather than assigning a category without supporting information.
 
-The original classification and style fields were retained to preserve the museum's terminology and support future research.
-
-This approach provided a more complete and consistent basis for comparing artwork representation across exhibitions. However, it does not represent a comprehensive standardization of artistic styles.
+We also retained the original classification and style fields for transparency and future research. Using broader artwork categories provided a more consistent and complete basis for comparing exhibitions, although it did not fully standardize artistic styles.
 
 ### Date Standardization
 
-Exhibition dates were standardized into consistent calendar date formats using the museum's local time zone. The original date values were retained to preserve source information.
+We converted exhibition dates into a consistent calendar date format using the museum's local time zone. The original date values were also preserved.
 
-Additional variables were created to identify exhibition years and decades. These variables supported comparisons of artwork and artist representation across historical periods.
+We created additional variables for exhibition year and decade, allowing us to compare artwork and artist representation across different historical periods.
 
-The cleaning process identified eight exhibitions with missing or invalid start dates and seven exhibitions with start dates after December 7, 2026.
+The cleaning process identified eight exhibitions with missing or invalid start dates and seven exhibitions scheduled to begin after December 7, 2026.
 
-Indicators were created to identify these records. They remained in the cleaned dataset but were excluded from the historical analysis when appropriate.
+We created indicators to identify these records. Rather than removing them from the cleaned dataset, we excluded them from the historical analysis when appropriate.
 
 ### Supplemental Agent Records
 
-The initial linked acquisition retrieved 1,478 agent records. During integration, additional artist identifiers were identified that did not have corresponding agent records.
+The initial linked acquisition collected 1,478 agent records. During integration, we discovered that some artworks referenced artists who were not included in the agents dataset.
 
-A supplemental acquisition recovered 74 additional agents. These records were assessed separately before being combined with the original expanded agents dataset.
+To address this issue, we retrieved 74 additional agent records. These records were assessed separately before being combined with the expanded agents dataset.
 
 The final cleaned agents dataset contained 1,552 records, including 1,419 agents categorized as individuals.
 
-Missing biographical information was preserved. A total of 279 agents lacked birth years, while 533 lacked death years.
-
-An additional indicator was created to distinguish individual agents from other agent types, allowing the biographical analysis to focus on individual artists with known birth years.
+Missing biographical information remained unchanged, with 279 agents lacking birth years and 533 lacking death years. We also created an indicator to distinguish individual artists from other agent types. This allowed our birth period analysis to focus on individual artists with known birth years.
 
 ### Cleaning Outcomes and Reproducibility
 
-The cleaning process produced standardized datasets suitable for integration while preserving important source information.
+The cleaning process improved data consistency and prepared the three datasets for integration while preserving important source information.
 
-All cleaning operations were implemented programmatically rather than through manual spreadsheet modifications. This allows other researchers to repeat the same transformations using the preserved source datasets.
+All transformations were performed through Python scripts rather than manual edits. This supports reproducibility by allowing other researchers to repeat the same cleaning operations using the preserved source datasets.
 
-The cleaned datasets are stored in the `data/cleaned/` directory. The cleaning script, inspection results, cleaning report, and data dictionary provide documentation of the transformations and resulting variables.
+The cleaned datasets are stored in the `data/cleaned/` directory. Our cleaning scripts, results, and data dictionary document the transformations and explain the resulting variables.
 
 ### Supporting Files
 
@@ -415,6 +411,7 @@ The cleaned datasets are stored in the `data/cleaned/` directory. The cleaning s
 - [Cleaned Artworks Dataset](data/cleaned/artworks.csv)
 - [Cleaned Agents Dataset](data/cleaned/agents.csv)
 - [Cleaned Exhibitions Dataset](data/cleaned/exhibitions.csv)
+
 
 ---
 
@@ -535,7 +532,7 @@ Supporting files:
 
 **Jodi Domingo**
 
-One of the main challenges was determining how to standardize artwork information when the original classification and style fields contained numerous distinct labels and substantial missing information. Approximately 65% of artworks lacked style information, making a comprehensive style-based analysis difficult. Rather than assigning unsupported classifications, we used the museum's existing broad artwork types as the primary analytical categories. The original classification and style fields were preserved for transparency and future research. Another challenge involved standardizing identifier lists and distinguishing empty lists from ordinary missing values. These operations were necessary because exhibitions and artworks could contain multiple associated identifiers. Addressing these issues required balancing analytical usability with the preservation of original source information and ensuring that all cleaning decisions could be documented and reproduced.
+One of our main challenges was standardizing artwork classifications because the original classification and style fields contained many different labels and missing values. Approximately 65% of artworks lacked style information, making it difficult to compare artistic styles across exhibitions. Instead of assigning classifications without enough information, we used the museum's broader artwork types while preserving the original classification and style fields for future research. Another challenge was distinguishing empty identifier lists from null values, since standard missing-value checks did not always detect empty lists. We also needed to standardize these lists because exhibitions could contain multiple artworks, and artworks could be associated with multiple artists. These challenges highlighted the importance of improving data consistency and usability while preserving source information and documenting cleaning decisions to support reproducibility.
 
 ### Data Acquisition and Reproducibility Challenges
 
