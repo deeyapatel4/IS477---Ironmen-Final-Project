@@ -312,7 +312,7 @@ Supporting files:
 
 ## Data Cleaning
 
-**Person 1 | Name: Jodi Domingo**
+**Jodi Domingo**
 
 The data cleaning process was designed to address issues identified during the data quality assessments and prepare the three datasets for successful integration. The main objectives were to improve consistency, standardize relevant variables, preserve important source information, and ensure that all cleaning operations could be reproduced. The cleaning process was implemented using Python and the pandas library.
 
@@ -473,7 +473,7 @@ Supporting files:
 
 ## Findings
 
-**Person 4 | Name: __________**
+**Rachel Tseng**
 
 [Insert Findings introduction]
 
@@ -531,7 +531,7 @@ Supporting files:
 
 ## Future Work
 
-**Person 4 | Name: __________**
+**Rachel Tseng**
 
 [Insert completed Future Work]
 
@@ -541,13 +541,13 @@ Supporting files:
 
 ### Data Cleaning and Classification Challenges
 
-**Person 1 | Name: Jodi Domingo**
+**Jodi Domingo**
 
 One of the main challenges was determining how to standardize artwork information when the original classification and style fields contained numerous distinct labels and substantial missing information. Approximately 65% of artworks lacked style information, making a comprehensive style-based analysis difficult. Rather than assigning unsupported classifications, we used the museum's existing broad artwork types as the primary analytical categories. The original classification and style fields were preserved for transparency and future research. Another challenge involved standardizing identifier lists and distinguishing empty lists from ordinary missing values. These operations were necessary because exhibitions and artworks could contain multiple associated identifiers. Addressing these issues required balancing analytical usability with the preservation of original source information and ensuring that all cleaning decisions could be documented and reproduced.
 
 ### Data Acquisition and Reproducibility Challenges
 
-**Person 2 | Name: Deeya Patel**
+**Deeya Patel**
 
 One of our biggest challenges was collecting data that could be meaningfully integrated. We initially collected 200 records from each API endpoint independently, but there was not enough overlap between the datasets to support our research question. To address this, we redesigned our acquisition process around existing relationships between exhibitions, artworks, and agents. This taught us that the relationships between records were more important than simply collecting a larger amount of data.
 
@@ -556,7 +556,7 @@ Another challenge was ensuring that our results could be reproduced even if the 
 
 ### Data Quality and Integration Challenges
 
-**Person 3 | Name: Saint Luan**
+**PSaint Luan**
 
 Data quality had minimum issues as accuracy, timeliness, and consistency achieved a 5/5. The only problems were that some important values were missing from fields such as exhibition artwork references and artwork styles. This makes it difficult to compare artwork styles across exhibitions due to so many missing values. We were able to work around this issue by comparing different fields such as artwork category, artists by decade, and the birth period of the artists. 
 
