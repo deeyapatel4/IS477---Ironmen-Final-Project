@@ -17,7 +17,7 @@
 | Person | Name | Assigned Sections |
 |---|---|---|
 | Person 1 | Jodi Domingo | Summary, Data Cleaning |
-| Person 2 | __________ | Data Profile, Reproducing |
+| Person 2 | Deeya Patel | Data Profile, Reproducing |
 | Person 3 | Saint Luan | Data Quality, Data Integration |
 | Person 4 | __________ | Findings, Future Work |
 | Everyone | All members | Challenges, Individual Contributions |
@@ -52,9 +52,346 @@ The project emphasizes transparency and reproducibility through preserved source
 
 ## Data Profile
 
-**Person 2 | Name: __________**
+**Person 2 | Name: Deeya Patel**
 
-[Insert completed Data Profile]
+### Data Sources and Project Motivation
+
+Our project uses three datasets from the Art Institute of Chicago's public API: artworks, agents, and exhibitions. We selected these datasets to examine how the representation of artists and artwork classifications has changed across exhibitions over time.
+
+Each dataset provides a different perspective on the museum's history. Artworks provide information about what was exhibited, agents identify the people and entities associated with those artworks, and exhibitions establish when they were displayed. Connecting these datasets through shared identifiers allows us to explore historical patterns that would be difficult to identify using any one dataset alone.
+
+### Artworks Dataset
+
+**Source:** [Art Institute of Chicago Artworks API](https://api.artic.edu/api/v1/artworks)
+
+The artworks dataset contains descriptive information about individual artworks, including their associated artists, creation dates, classifications, and geographic origins.
+
+Our initial collection contained 200 records. After revising our acquisition strategy, we collected 6,152 records with 108 columns.
+
+The following variables were particularly relevant to our research:
+
+| Variable | Description |
+|---|---|
+| `id` | Unique artwork identifier |
+| `title` | Artwork title |
+| `artist_id` | Primary artist identifier |
+| `artist_ids` | List of associated artist identifiers |
+| `artist_title` | Primary artist name or title |
+| `date_start` | Beginning year of artwork creation |
+| `date_end` | Ending year of artwork creation |
+| `artwork_type_title` | Broad artwork type |
+| `classification_title` | Museum-provided artwork classification |
+| `style_title` | Museum-provided artistic style |
+| `department_title` | Associated museum department |
+| `place_of_origin` | Recorded geographic origin |
+
+After cleaning, we retained all 6,152 records and reduced the dataset to 19 columns. We also created derived variables, including `artwork_category`, `artist_count`, and `has_artist_reference`, to support integration and analysis.
+
+This dataset provides the foundation for comparing artwork categories across exhibitions and historical periods.
+
+### Agents Dataset
+
+**Source:** [Art Institute of Chicago Agents API](https://api.artic.edu/api/v1/agents)
+
+The agents dataset contains information about individuals and other entities associated with artworks. An important distinction is that an agent does not always represent an individual artist. Agents can also represent organizations, cultures, schools, and collaborative groups.
+
+We initially collected 200 records. Our expanded acquisition retrieved 1,478 records, followed by an additional 74 agents identified as missing during integration. The final cleaned dataset contains 1,552 records and 10 columns.
+
+| Variable | Description |
+|---|---|
+| `id` | Unique agent identifier |
+| `title` | Agent name or title |
+| `is_artist` | Museum-provided artist indicator |
+| `agent_type_title` | Type of agent |
+| `birth_date` | Recorded birth year |
+| `death_date` | Recorded death year |
+| `is_individual` | Derived indicator identifying individual agents |
+
+Of the 1,552 agents, 1,419 were categorized as individuals. Distinguishing individuals from other agent types was necessary to avoid misleading conclusions about artist representation.
+
+This dataset also provides biographical information that is not fully available in the artworks dataset. It allows us to examine the representation of distinct agents and explore birth periods among individual artists with known birth years.
+
+Missing birth and death years were preserved rather than estimated. Although this limits the scope of our biographical analysis, it prevents unsupported information from being introduced into the dataset.
+
+### Exhibitions Dataset
+
+**Source:** [Art Institute of Chicago Exhibitions API](https://api.artic.edu/api/v1/exhibitions)
+
+The exhibitions dataset contains information about exhibitions documented by the museum, including their titles, dates, statuses, and associated artworks.
+
+Our initial collection contained 200 records. The expanded dataset contains 1,000 records and 27 columns. After cleaning, all 1,000 records were retained, with 17 columns remaining.
+
+| Variable | Description |
+|---|---|
+| `id` | Unique exhibition identifier |
+| `title` | Exhibition title |
+| `aic_start_at` | Exhibition start date |
+| `aic_end_at` | Exhibition end date |
+| `status` | Museum-provided exhibition status |
+| `artwork_ids` | List of associated artwork identifiers |
+| `exhibition_year` | Derived exhibition year |
+| `exhibition_decade` | Derived exhibition decade |
+| `artwork_count` | Number of associated artwork identifiers |
+| `has_artwork_reference` | Indicator of whether artwork references exist |
+
+Exhibition dates allow us to place artworks and their associated artists within specific historical periods.
+
+However, 820 of the 1,000 exhibitions do not contain artwork identifiers. We preserved these records to maintain the original data, but they cannot directly contribute to our artwork representation analysis because the necessary relationships are missing.
+
+### Data Acquisition and Dataset Relationships
+
+Our original acquisition strategy involved independently downloading 200 records from each API endpoint. Although each dataset contained useful information, we discovered that there was not enough overlap between their identifiers to support meaningful integration.
+
+This showed us that collecting more data would not necessarily solve the problem. Instead, we needed to collect data based on the relationships between records.
+
+We revised our acquisition process using the following steps:
+
+1. Retrieve 1,000 exhibition records.
+2. Extract artwork identifiers from those exhibitions and retrieve the corresponding artworks.
+3. Extract artist identifiers from the artworks and retrieve the associated agents.
+4. Retrieve an additional 74 missing agents identified during integration.
+
+The expanded and supplemental datasets were collected on December 7, 2026.
+
+The relationship between the datasets can be represented as:
+
+**Exhibitions → Artwork IDs → Artworks → Artist IDs → Agents**
+
+This approach improved the overlap between datasets by collecting related records rather than independent samples. It also established the connections needed to answer our research question.
+
+### Data Structure and Storage
+
+The museum API returns data in JSON format. We used Python to retrieve the records and convert them into CSV files. CSV was selected because it is widely supported and can easily be accessed through Python, spreadsheet software, and other analytical tools.
+
+Some fields contain multiple identifiers within a single record. For example, an exhibition may contain several artworks, and an artwork may be associated with multiple artists. These identifiers were preserved as JSON arrays within the CSV files and expanded into individual relationship rows during integration.
+
+We organized our repository according to the different stages of the data curation process.
+
+| Directory | Purpose |
+|---|---|
+| `data/` | Original 200-record pilot datasets |
+| `data/linked/` | Expanded source datasets |
+| `data/supplemental/` | Additional agent records and requested identifiers |
+| `data/cleaned/` | Cleaned and standardized datasets |
+| `data/integrated/` | Integrated relationship datasets |
+| `results/` | Data quality assessments and processing reports |
+| `results/analysis/` | Analytical summaries and tables |
+| `results/figures/` | Generated visualizations |
+
+Rather than overwriting the original datasets, we preserved each stage separately. This supports data provenance by allowing researchers to trace how the data was acquired, transformed, and used throughout the project.
+
+Our data dictionary documents the cleaned, integrated, and analytical datasets, including variable names, definitions, data types, and derived fields.
+
+### Data Lifecycle
+
+Our project follows the data lifecycle through planning, acquisition, quality assessment, cleaning, integration, analysis, documentation, and preservation.
+
+We began by defining our research question and identifying relevant datasets. After acquiring the initial records, we assessed their quality and discovered missing information, inconsistent formats, and limited overlap between datasets.
+
+These findings required us to return to the acquisition stage and develop a linked collection strategy. Once the necessary records were collected, we standardized the data, integrated the datasets using museum-provided identifiers, and generated analytical summaries and visualizations.
+
+We documented and preserved our work through GitHub, a data dictionary, machine-readable metadata, licensing information, SHA-256 checksums, and an automated workflow.
+
+One of our main takeaways was that the data lifecycle is not always linear. Quality issues identified during later stages can require researchers to revisit earlier decisions. Assessing data quality throughout the project helped us develop a more reliable and reproducible dataset.
+
+### FAIR Data Principles
+
+We incorporated the FAIR data principles to make our project easier for other researchers to discover, access, understand, and reuse.
+
+- **Findability:** Our GitHub repository uses descriptive file names, a data dictionary, and machine-readable metadata to help users locate and understand project resources.
+- **Accessibility:** Datasets, scripts, and documentation are available through the repository, subject to applicable licensing and access conditions.
+- **Interoperability:** CSV files, standardized identifiers, consistent date formats, JSON arrays, and Schema.org metadata allow the data to be used across different tools and systems.
+- **Reusability:** Documented software dependencies, automated workflows, preserved source data, integrity verification, and licensing information support future research and reproduction.
+
+Although these practices do not guarantee complete FAIR compliance, they improve the transparency and usability of our project.
+
+### Legal and Ethical Considerations
+
+According to the Art Institute of Chicago's API documentation, relevant museum metadata is available under the CC0 1.0 license, while artwork descriptions are subject to CC BY 4.0. The data also remains subject to applicable museum terms and conditions.
+
+We acknowledge the Art Institute of Chicago as our data source and document the applicable data licenses in `DATA_LICENSE.md`. Our original Python software is documented separately under the MIT License, subject to contributor agreement.
+
+Our project focuses on museum metadata rather than artwork images. We did not download image files because the availability of an image identifier or URL does not automatically grant permission to reproduce the image.
+
+We also considered the ethical implications of working with incomplete historical records. Missing artist information, exhibition relationships, and artistic styles were not replaced with invented values.
+
+Because our analysis depends on the information available through the museum's API, our findings should be interpreted as patterns within the collected records rather than a complete representation of the museum's exhibition history.
+
+### Supporting Files
+
+- [Project Plan](ProjectPlan.md)
+- [Status Report](StatusReport.md)
+- [Initial Data Acquisition](download_data.py)
+- [Linked Data Acquisition](download_linked_data.py)
+- [Supplemental Agent Acquisition](download_missing_agents.py)
+- [Data Dictionary](data_dictionary.md)
+- [Machine-Readable Metadata](metadata.json)
+- [Data License](DATA_LICENSE.md)
+- [Software License](LICENSE)
+
+## Reproducing
+
+We designed our project so that other researchers can reproduce our data curation process and analytical findings without manually modifying the datasets or Python scripts.
+
+The repository contains the preserved source data, software dependencies, processing scripts, documentation, and generated results needed to repeat our workflow.
+
+### Software Requirements
+
+The project was developed and tested using Python 3.14.2 in GitHub Codespaces.
+
+The primary Python libraries used were:
+
+- **pandas:** Data processing, cleaning, integration, and analysis.
+- **Requests:** Retrieving records from the museum API.
+- **Matplotlib:** Generating visualizations.
+
+The exact package versions are documented in [requirements.txt](requirements.txt). We recommend using a Python virtual environment to prevent conflicts with other installed packages.
+
+### Reproduction Instructions
+
+After the final project release has been created, follow the steps below to reproduce our results.
+
+#### Step 1: Clone the repository
+
+```bash
+git clone https://github.com/deeyapatel4/IS477---Ironmen-Final-Project.git
+```
+
+#### Step 2: Enter the project directory
+
+```bash
+cd IS477---Ironmen-Final-Project
+```
+
+#### Step 3: Check out the final project release
+
+```bash
+git checkout final-project
+```
+
+#### Step 4: Create a Python virtual environment
+
+```bash
+python -m venv .venv
+```
+
+#### Step 5: Activate the virtual environment
+
+For macOS and Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+For Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+#### Step 6: Install the required dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+#### Step 7: Run the automated workflow
+
+```bash
+python run_all.py
+```
+
+All commands related to the workflow should be executed from the root directory of the repository.
+
+### Data Integrity Verification
+
+To ensure that researchers reproduce our results using the same source data, we use SHA-256 checksums to verify that the preserved input files have not changed.
+
+The checksum manifests are stored in:
+
+- [Linked Data Checksums](data/linked/checksums.sha256)
+- [Supplemental Data Checksums](data/supplemental/checksums.sha256)
+
+The verification process is implemented in [verify_data.py](verify_data.py).
+
+Before cleaning and integration begin, the workflow compares the source files against their expected checksums. This helps identify unintended changes to the input data.
+
+It is important to distinguish data integrity from data accuracy. While checksums confirm that files have not changed, they do not establish whether the original museum records are historically accurate.
+
+### Automated Workflow
+
+We divided our workflow into separate Python scripts, with each script responsible for a specific stage of the data curation process.
+
+The `run_all.py` script coordinates these stages in the correct order.
+
+| Stage | Script | Purpose |
+|---|---|---|
+| 1 | `verify_data.py` | Verify preserved source data |
+| 2 | `data_quality_linked.py` | Assess expanded source data quality |
+| 3 | `supplemental_quality.py` | Assess supplemental agent data |
+| 4 | `inspect_cleaning.py` | Identify cleaning requirements |
+| 5 | `clean_data.py` | Clean and standardize datasets |
+| 6 | `integrate_data.py` | Integrate exhibition, artwork, and agent records |
+| 7 | `post_integration_quality.py` | Assess integrated data quality |
+| 8 | `analyze_data.py` | Generate analytical results and visualizations |
+
+Separating the workflow into individual scripts makes it easier to understand, troubleshoot, and reuse specific stages without combining the entire process into one script.
+
+The default workflow uses preserved data snapshots instead of downloading new records from the museum API. We made this decision because the API may change over time, and newly acquired records could produce different results.
+
+Our original acquisition procedures are available in:
+
+- [Initial Data Acquisition](download_data.py)
+- [Linked Data Acquisition](download_linked_data.py)
+- [Supplemental Agent Acquisition](download_missing_agents.py)
+
+Live data acquisition and live source accuracy verification are separate from the default reproduction workflow.
+
+Researchers interested in collecting updated museum records can use these scripts. However, newly acquired data should be treated as a new dataset version rather than an exact reproduction of our original results.
+
+### Reproducibility Testing
+
+To evaluate reproducibility, we tested the workflow using a fresh clone of the GitHub repository and a newly created Python virtual environment in GitHub Codespaces.
+
+After installing the required dependencies, we executed the automated workflow. All eight stages completed successfully, and rerunning the workflow did not produce unexpected changes to tracked repository files.
+
+This test was important because a workflow that runs in its original development environment may not necessarily work in a new environment. Testing a fresh clone provided evidence that our results could be reproduced using the documented dependencies and preserved input data.
+
+### Expected Outputs
+
+A successful workflow execution produces or regenerates the cleaned datasets, integrated datasets, data quality reports, analytical summaries, and five visualizations.
+
+The principal integrated datasets are:
+
+- [Exhibition-Artwork Relationships](data/integrated/exhibition_artworks.csv)
+- [Integrated Dataset](data/integrated/integrated_data.csv)
+
+Analytical summaries and visualizations are stored in:
+
+- [Analysis Results](results/analysis/)
+- [Visualizations](results/figures/)
+
+Researchers can use the following values to confirm that their reproduced results are consistent with ours.
+
+| Metric | Expected Result |
+|---|---:|
+| Total integrated relationship rows | 6,687 |
+| Fully matched relationships | 6,312 |
+| Historical exhibition-artwork relationships | 6,433 |
+| Historical exhibitions with matched artworks | 179 |
+| Generated visualizations | 5 |
+
+These values provide reference points for identifying potential differences in reproduced results.
+
+### Supporting Files
+
+- [Software Dependencies](requirements.txt)
+- [Automated Workflow](run_all.py)
+- [Data Integrity Verification](verify_data.py)
+- [Integrity Verification Results](results/integrity_verification.txt)
+- [Data Dictionary](data_dictionary.md)
+- [Machine-Readable Metadata](metadata.json)
+
 
 ---
 
