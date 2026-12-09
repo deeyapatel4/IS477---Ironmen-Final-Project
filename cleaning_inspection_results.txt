@@ -1,4 +1,4 @@
-===== ARTWORK CLASSIFICATIONS =====
+ARTWORK CLASSIFICATIONS
 Unique classifications: 235
 
 Classification frequencies:
@@ -240,7 +240,7 @@ basketry                                              1
 table                                                 1
 sign                                                  1
 
-===== ARTWORK STYLES =====
+ARTWORK STYLES
 Unique styles: 149
 
 Top 30 styles:
@@ -277,7 +277,7 @@ hellenistic                            14
 archaic (greek)                        14
 Name: count, dtype: int64
 
-===== ARTWORK TYPES =====
+ARTWORK TYPES
 artwork_type_title
 Print                      1512
 Photograph                 1439
@@ -316,14 +316,14 @@ NaN                           1
 Arms                          1
 Basketry                      1
 
-===== CLASSIFICATION LABEL CONSISTENCY =====
+CLASSIFICATION LABEL CONSISTENCY
 Empty DataFrame
 Columns: [original, normalized]
 Index: []
 
 Labels with leading or trailing whitespace: 0
 
-===== AGENT TYPES =====
+AGENT TYPES
 agent_type_title
 Individual              1378
 Culture                   45
@@ -340,7 +340,7 @@ is_artist
 True    1478
 Name: count, dtype: int64
 
-===== EXHIBITION DATE COVERAGE =====
+EXHIBITION DATE COVERAGE
 Earliest exhibition: 1893-01-01 06:00:00+00:00
 Latest exhibition: 2027-06-19 05:00:00+00:00
 
@@ -363,13 +363,13 @@ aic_start_at
 NaN         8
 Name: count, dtype: int64
 
-===== EXHIBITION ARTWORK REFERENCES =====
+EXHIBITION ARTWORK REFERENCES
 Empty artwork lists: 820
 Nonempty artwork lists: 180
 Total artwork references: 6436
 Unique referenced artworks: 6152
 
-===== MULTIPLE ARTISTS =====
+MULTIPLE ARTISTS
 Artworks with multiple artist IDs: 160
 Artworks with no artist IDs: 368
 

@@ -1,9 +1,9 @@
-===== SUPPLEMENTAL DATA QUALITY =====
+SUPPLEMENTAL DATA QUALITY
 Original agent records: 1478
 Supplemental agent records: 74
 Combined agent records: 1552
 
-===== COMPLETENESS =====
+COMPLETENESS
 id: 0 missing (0.00%)
 title: 0 missing (0.00%)
 is_artist: 0 missing (0.00%)
@@ -11,18 +11,18 @@ agent_type_title: 0 missing (0.00%)
 birth_date: 47 missing (63.51%)
 death_date: 48 missing (64.86%)
 
-===== CONSISTENCY =====
+CONSISTENCY
 Supplemental duplicate rows: 0
 Supplemental duplicate IDs: 0
 Overlapping original and supplemental IDs: 0
 Combined duplicate IDs: 0
 
-===== ACCURACY AND VALIDITY =====
+ACCURACY AND VALIDITY
 Birth years after death years: 0
 Missing supplemental identifiers: 0
 These checks assess internal validity, not independent historical accuracy.
 
-===== TIMELINESS =====
+TIMELINESS
 
 source_updated_at
 Earliest: 1976-09-02 16:20:00+00:00
@@ -39,7 +39,7 @@ Earliest: 2026-12-07 21:54:18+00:00
 Latest: 2026-12-07 21:54:19+00:00
 Missing or invalid: 0
 
-===== INTEGRATION FEASIBILITY =====
+INTEGRATION FEASIBILITY
 Requested ID records: 74
 Requested IDs successfully matched: 74
 Missing requested IDs: 0

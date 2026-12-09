@@ -1,4 +1,4 @@
-===== DATA INTEGRITY VERIFICATION =====
+DATA INTEGRITY VERIFICATION
 
 Checking manifest: data/linked/checksums.sha256
 data/linked/agents.csv: OK
@@ -9,7 +9,7 @@ Checking manifest: data/supplemental/checksums.sha256
 data/supplemental/agents.csv: OK
 data/supplemental/requested_artist_ids.csv: OK
 
-===== VERIFICATION SUMMARY =====
+VERIFICATION SUMMARY
 Files checked: 5
 Files passed: 5
 Verification failures: 0

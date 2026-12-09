@@ -1,4 +1,4 @@
-===== HISTORICAL ANALYSIS =====
+HISTORICAL ANALYSIS
 Historical exhibition-artwork relationships: 6433
 Historical exhibitions with matched artworks: 179
 Historical matched artist relationships: 6309
@@ -6,7 +6,7 @@ Unique historical matched agents: 1550
 Earliest represented exhibition year: 1935
 Latest represented exhibition year: 2026
 
-===== ARTWORK CATEGORY REPRESENTATION =====
+ARTWORK CATEGORY REPRESENTATION
        artwork_category  relationship_count  percentage
                   Print                1602   24.902845
              Photograph                1501   23.332815
@@ -20,7 +20,7 @@ Costume and Accessories                 115    1.787657
                    Coin                  97    1.507850
 Combined percentage of top three categories: 69.55%
 
-===== ARTWORK COUNTS BY DECADE =====
+ARTWORK COUNTS BY DECADE
 analysis_category  Print  Photograph  Drawing and Watercolor  Textile  Painting  Other
 exhibition_decade                                                                     
 1930                   0           0                       0        5         0      1
@@ -30,7 +30,7 @@ exhibition_decade
 2010                1051        1012                     614      284       162    753
 2020                 276         483                     603       69        97    251
 
-===== ARTWORK PERCENTAGES BY DECADE =====
+ARTWORK PERCENTAGES BY DECADE
 analysis_category  Print  Photograph  Drawing and Watercolor  Textile  Painting  Other
 exhibition_decade                                                                     
 1930                0.00        0.00                    0.00    83.33      0.00  16.67
@@ -40,7 +40,7 @@ exhibition_decade
 2010               27.12       26.11                   15.84     7.33      4.18  19.43
 2020               15.51       27.15                   33.90     3.88      5.45  14.11
 
-===== ARTIST REPRESENTATION BY DECADE =====
+ARTIST REPRESENTATION BY DECADE
  exhibition_decade  unique_agents  exhibition_artist_pairs  exhibitions_with_matched_agents  mean_agents_per_exhibition
               1930              1                        1                                1                        1.00
               1970              2                        2                                1                        2.00
@@ -49,7 +49,7 @@ exhibition_decade
               2010            962                     1070                               86                       12.44
               2020            608                      689                               71                        9.70
 
-===== INDIVIDUAL ARTIST BIRTH PERIODS =====
+INDIVIDUAL ARTIST BIRTH PERIODS
 Unique individual artists with known birth years: 1266
  birth_period  unique_individual_artists period_label  percentage
          1400                          1 1400 to 1449        0.08
@@ -65,7 +65,7 @@ Unique individual artists with known birth years: 1266
          1900                        468 1900 to 1949       36.97
          1950                        110 1950 to 1999        8.69
 
-===== EXHIBITION COVERAGE BY DECADE =====
+EXHIBITION COVERAGE BY DECADE
                    total_collected_exhibitions  exhibitions_with_matched_artworks  exhibitions_without_matched_artworks  coverage_percentage
 exhibition_decade                                                                                                                           
 1890                                         4                                  0                                     4                 0.00
@@ -84,7 +84,7 @@ exhibition_decade
 2020                                       182                                 72                                   110                39.56
 Overall historical exhibition coverage: 18.17%
 
-===== ANALYSIS LIMITATIONS =====
+ANALYSIS LIMITATIONS
 The analysis excludes future-dated exhibitions and exhibitions without valid start years.
 Artwork counts represent exhibition-artwork relationships, not necessarily unique artworks.
 Artist counts use distinct agent identifiers within each exhibition decade.

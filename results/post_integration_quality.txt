@@ -1,8 +1,8 @@
-===== POST-INTEGRATION QUALITY ASSESSMENT =====
+POST-INTEGRATION QUALITY ASSESSMENT
 Exhibition-artwork rows: 6436
 Integrated rows: 6687
 
-===== COMPLETENESS =====
+COMPLETENESS
 
 Exhibition-artwork dataset:
 exhibition_title: 0 missing (0.00%)
@@ -33,7 +33,7 @@ Fully matched row rate: 94.39%
 Fully matched exhibition coverage: 17.60%
 Fully matched artwork coverage: 94.02%
 
-===== CONSISTENCY =====
+CONSISTENCY
 Duplicate exhibition-artwork pairs: 0
 Duplicate exhibition-artwork-artist relationships: 0
 Missing exhibition identifiers: 0
@@ -81,7 +81,7 @@ Unknown                       1
 Arms                          1
 Basketry                      1
 
-===== ACCURACY AND RELATIONSHIP VALIDITY =====
+ACCURACY AND RELATIONSHIP VALIDITY
 Unexpected exhibition-artwork relationships: 0
 Missing expected exhibition-artwork relationships: 0
 Unexpected artwork-artist relationships: 0
@@ -92,7 +92,7 @@ Agent birth year after death year: 0
 Exhibition start date after end date: 0
 Note: These checks establish internal validity, not independent real-world accuracy.
 
-===== TIMELINESS =====
+TIMELINESS
 
 exhibition_source_updated_at
 Earliest: 1976-09-02 16:20:00+00:00
@@ -142,7 +142,7 @@ Missing or invalid: 0
 Future-dated exhibitions in integrated data: 1
 Exhibitions with missing start dates in integrated data: 0
 
-===== UNMATCHED ARTIST INVESTIGATION =====
+UNMATCHED ARTIST INVESTIGATION
 Unmatched artist relationship rows: 0
 Unique unmatched artist IDs: 0
 Unique artworks affected: 0
@@ -151,7 +151,7 @@ Unique exhibitions affected: 0
 Missing artist IDs:
 []
 
-===== HISTORICAL ANALYSIS ELIGIBILITY =====
+HISTORICAL ANALYSIS ELIGIBILITY
 Eligible historical exhibition-artwork rows: 6433
 Eligible historical exhibitions: 179
 Eligible historical artist relationship rows: 6309
