@@ -5,11 +5,7 @@
 **Team: Ironmen**
 
 ## Contributors
-
-- Jodi Domingo
-- Deeya Patel
-- Rachel Tseng
-- Saint Luan
+Jodi Domingo, Deeya Patel, Rachel Tseng, Saint Luan
 
 ## Writing Responsibilities
 
