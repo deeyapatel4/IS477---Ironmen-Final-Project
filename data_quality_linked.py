@@ -1,27 +1,11 @@
 import pandas as pd
 from pathlib import Path
 
-datasets = {
-    "Artworks": "data/linked/artworks.csv",
-    "Agents": "data/linked/agents.csv",
-    "Exhibitions": "data/linked/exhibitions.csv"
-}
+datasets = {"Artworks": "data/linked/artworks.csv", "Agents": "data/linked/agents.csv", "Exhibitions": "data/linked/exhibitions.csv"}
 
-important_columns = {
-    "Artworks": [
-        "id", "title", "artist_id", "artist_title",
-        "style_title", "classification_title",
-        "date_start", "date_end", "place_of_origin"
-    ],
-    "Agents": [
-        "id", "title", "is_artist",
-        "birth_date", "death_date"
-    ],
-    "Exhibitions": [
-        "id", "title", "artwork_ids",
-        "aic_start_at", "aic_end_at"
-    ]
-}
+important_columns = {"Artworks": ["id", "title", "artist_id", "artist_title", "style_title", "classification_title", "date_start", "date_end", "place_of_origin"],
+    "Agents": ["id", "title", "is_artist", "birth_date", "death_date"],
+    "Exhibitions": ["id", "title", "artwork_ids", "aic_start_at", "aic_end_at"]}
 
 print("LINKED DATASETS: PRE-INTEGRATION QUALITY ASSESSMENT")
 
@@ -40,10 +24,7 @@ for name, path in datasets.items():
     for col in important_columns[name]:
         if col in df.columns:
             values = df[col].astype("string").str.strip()
-            missing = (
-                values.isna()
-                | values.isin(["", "[]", "{}", "null", "None"])
-            )
+            missing = (values.isna() | values.isin(["", "[]", "{}", "null", "None"]))
             count = missing.sum()
             percent = missing.mean() * 100
             print(f"{col}: {count} missing ({percent:.2f}%)")
@@ -73,23 +54,15 @@ for name, path in datasets.items():
         print("Birth year after death year:", (birth > death).sum())
 
     elif name == "Exhibitions":
-        start = pd.to_datetime(
-            df["aic_start_at"], errors="coerce",
-            format="mixed", utc=True
-        )
+        start = pd.to_datetime(df["aic_start_at"], errors="coerce", format="mixed", utc=True)
         end = pd.to_datetime(
-            df["aic_end_at"], errors="coerce",
-            format="mixed", utc=True
-        )
+            df["aic_end_at"], errors="coerce", format="mixed", utc=True)
         print("Start date after end date:", (start > end).sum())
     print("\nTIMELINESS")
 
     for col in ["source_updated_at", "updated_at", "timestamp"]:
         if col in df.columns:
-            dates = pd.to_datetime(
-                df[col], errors="coerce",
-                format="mixed", utc=True
-            )
+            dates = pd.to_datetime(df[col], errors="coerce", format="mixed", utc=True)
             print(f"\n{col}:")
             print("Earliest:", dates.min())
             print("Latest:", dates.max())
