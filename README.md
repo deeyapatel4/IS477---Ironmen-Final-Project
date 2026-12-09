@@ -761,11 +761,17 @@ Data integration created a few challenges. The first one was that the initial in
 
 ### Person 2
 
-**Name:** __________
+**Name:** Deeya Patel
 
 **Project Responsibilities and Contributions:**
 
-[Insert individual contributions]
+- Documented the three datasets, including their structure, key variables, limitations, and relationships.
+- Reviewed the data dictionary and machine-readable metadata to ensure the datasets were clearly and accurately documented.
+- Reviewed data preservation practices and documented how SHA-256 checksums support data integrity.
+- Examined data licensing, attribution requirements, and ethical considerations to support responsible data use.
+- Documented the automated workflow, software requirements, and step-by-step instructions so other researchers can reproduce our results.
+- Explained how our project followed the data lifecycle and applied FAIR data principles to improve accessibility, transparency, and reusability.
+
 
 **Final Report Contributions:** Data Profile, Reproducing, Challenges, and final report review.
 
