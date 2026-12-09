@@ -125,14 +125,14 @@ After integrating the datasets together, we reviewed the datasets with the same 
 The most concerning values here are the exhibition-artwork relationships missing classification and the exhibition-artwork relationships missing style because we would need another way to classify these artworks. Timeliness does not change as post-integration data still relies on the original museum’s API for up-to-date information. Therefore the final grades for data quality post integration are as follows: Accuracy (5/5), Completeness (4/5), Consistency (5/5), and Timeliness (5/5). 
 
 Supporting files:
-- [](data_quality.py)
-- [](data_quality_results.txt)
-- [](data_quality_linked.py)
-- [](data_quality_linked_results.txt)
-- [](results/supplemental_quality.txt)
-- [](results/accuracy_verification.txt)
-- [](results/accuracy_comparisons.csv)
-- [](results/post_integration_quality.txt)
+- [Initial Data Quality Script](data_quality.py)
+- [Initial Data Quality Results](data_quality_results.txt)
+- [Expanded Data Quality Script](data_quality_linked.py)
+- [Expanded Data Quality Results](data_quality_linked_results.txt)
+- [Supplemental Quality Results](results/supplemental_quality.txt)
+- [Accuracy Verification Results](results/accuracy_verification.txt)
+- [Accuracy Comparisons](results/accuracy_comparisons.csv)
+- [Post-Integration Quality Results](results/post_integration_quality.txt)
 
 
 ---
@@ -288,12 +288,12 @@ The second step was connecting artwork records with agent records. Since some ar
 The final integrated dataset is stored in data/integrated/integrated_data.csv. The 94.39% match rate does not refer to all exhibitions, instead it refers to the integrated relationship rows. Out of the 1,000 exhibitions, and 180 exhibitions containing artwork references, 176 of them have at least one fully matched agent-artwork-exhibition relationship. The integration process has greatly aided in being able to use the datasets to solve our research question. 
 
 Supporting files:
-- [](download_linked_data.py) 
-- [](download_missing_agents.py)
-- [](integrate_data.py)
-- [](results/integration_results.txt)
-- [](data/integrated/exhibition_artworks.csv)
-- [](data/integrated/integrated_data.csv)
+- [Expanded Data Acquisition Script](download_linked_data.py)
+- [Supplemental Agent Acquisition Script](download_missing_agents.py)
+- [Data Integration Script](integrate_data.py)
+- [Data Integration Results](results/integration_results.txt)
+- [Exhibition-Artwork Relationships](data/integrated/exhibition_artworks.csv)
+- [Integrated Exhibition-Artwork-Agent Dataset](data/integrated/integrated_data.csv)
 
 
 ---
