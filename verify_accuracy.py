@@ -95,7 +95,7 @@ for dataset in datasets:
         n=min(5, len(df)),
         random_state=477
     )
-    log(f"\{dataset['name']}")
+    log(f"\n{dataset['name']}")
 
     for _, row in sample.iterrows():
         record_id = int(row["id"])
