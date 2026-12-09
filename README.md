@@ -1,8 +1,7 @@
 
 # Artist and Artwork Representation Across Art Institute of Chicago Exhibitions
 
-**IS 477: Data Management, Curation, and Reproducibility**  
-**Fall 2026**  
+**IS 477 Fall 2026**  
 **Team: Ironmen**
 
 ## Contributors
@@ -19,7 +18,7 @@
 | Person 1 | Jodi Domingo | Summary, Data Cleaning |
 | Person 2 | Deeya Patel | Data Profile, Reproducing |
 | Person 3 | Saint Luan | Data Quality, Data Integration |
-| Person 4 | __________ | Findings, Future Work |
+| Person 4 | Rachel Tseng | Findings, Future Work |
 | Everyone | All members | Challenges, Individual Contributions |
 
 ## Research Question
@@ -30,7 +29,7 @@ How has the representation of artists and artwork classifications changed across
 
 ## Summary
 
-**Person 1 | Name: Jodi Domingo**
+**Jodi Domingo**
 
 Art museums preserve important cultural and historical information through their collections and exhibitions. However, understanding how artwork and artist representation changes over time requires connecting information from multiple datasets. This project examines the representation of artists and artwork categories across documented exhibitions at the Art Institute of Chicago. Our research question focuses on how this representation has changed over time. The project also demonstrates how data acquisition, quality assessment, cleaning, integration, and documentation can transform disconnected records into a usable dataset for analysis.
 
@@ -52,7 +51,7 @@ The project emphasizes transparency and reproducibility through preserved source
 
 ## Data Profile
 
-**Person 2 | Name: Deeya Patel**
+**Deeya Patel**
 
 ### Data Sources and Project Motivation
 
@@ -234,7 +233,7 @@ Because our analysis depends on the information available through the museum's A
 
 ## Data Quality
 
-**Person 3 | Name: Saint Luan**
+**Saint Luan**
 
 ### Initial Data Quality 
 
@@ -565,15 +564,15 @@ Data integration created a few challenges. The first one was that the initial in
 
 ### Analytical and Interpretation Challenges
 
-**Person 4 | Name: __________**
+**Rachel Tseng**
 
-[Insert completed writing]
+I think that the biggest challenge I faced through the analytics and interpretation of the dataset was understanding the difference between historical periods when coverage was very different and varied a lot. Out of the 985 exhibitions available, there were only 179 exhibitions that matched artworks. A few of the earlier decades had few documented relationships, different from the more recent decades that had more coverage. Another issue was that the 2020s decade was incomplete. Because of these limitations, this meant that I had to interpret the artworks accordingly like the category percentages and the representation counts. There were organizations cultures that were in the agent records but not the actual artists themselves. This meant that it was hard to distinguish what was an artist or an agent that created the artwork.
 
 ---
 
 ## Reproducing
 
-**Person 2 | Name: Deeya Patel **
+**Deeya Patel **
 
 We designed our project so that other researchers can reproduce our data curation process and analytical findings without manually modifying the datasets or Python scripts.
 
@@ -741,9 +740,7 @@ These values provide reference points for identifying potential differences in r
 
 ## Individual Contributions
 
-### Person 1
-
-**Name:** Jodi Domingo
+### Jodi Domingo
 
 **Project Responsibilities and Contributions:**
 
@@ -756,9 +753,7 @@ These values provide reference points for identifying potential differences in r
 
 **Final Report Contributions:** Summary, Data Cleaning, Data Cleaning and Classification Challenges, and final report review.
 
-### Person 2
-
-**Name:** Deeya Patel
+### Deeya Patel
 
 **Project Responsibilities and Contributions:**
 
@@ -772,9 +767,7 @@ These values provide reference points for identifying potential differences in r
 
 **Final Report Contributions:** Data Profile, Reproducing, Challenges, and final report review.
 
-### Person 3
-
-**Name:** Saint Luan
+### Saint Luan
 
 **Project Responsibilities and Contributions:**
 
@@ -787,9 +780,7 @@ These values provide reference points for identifying potential differences in r
 
 **Final Report Contributions:** Data Integration, Data Quality, Data Quality and Integration Challenges, and final report review. 
 
-### Person 4
-
-**Name:** Rachel Tseng
+### Rachel Tseng
 
 **Project Responsibilities and Contributions:**
 
