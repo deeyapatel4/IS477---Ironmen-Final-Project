@@ -4,7 +4,7 @@
 **IS 477 Fall 2026**  
 **Team: Ironmen**
 
-## Contributors
+## Members and Responsibilities
 | Name | Assigned Sections |
 |---|---|
 | Jodi Domingo | Summary, Data Cleaning |
@@ -47,7 +47,7 @@ The project emphasizes transparency and reproducibility through preserved source
 
 ### Data Sources and Project Motivation
 
-Our project uses three datasets from the Art Institute of Chicago's public API: artworks, agents, and exhibitions. We selected these datasets to examine how the representation of artists and artwork classifications has changed across exhibitions over time.
+We used three datasets from the Art Institute of Chicago's public API for our project: artworks, agents, and exhibitions. We selected these datasets to examine how the representation of artists and artwork classifications has changed across exhibitions over time.
 
 Each dataset provides a different perspective on the museum's history. Artworks provide information about what was exhibited, agents identify the people and entities associated with those artworks, and exhibitions establish when they were displayed. Connecting these datasets through shared identifiers allows us to explore historical patterns that would be difficult to identify using any one dataset alone.
 
