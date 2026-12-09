@@ -5,17 +5,13 @@
 **Team: Ironmen**
 
 ## Contributors
-Jodi Domingo, Deeya Patel, Rachel Tseng, Saint Luan
-
-## Writing Responsibilities
-
-| Person | Name | Assigned Sections |
-|---|---|---|
-| Person 1 | Jodi Domingo | Summary, Data Cleaning |
-| Person 2 | Deeya Patel | Data Profile, Reproducing |
-| Person 3 | Saint Luan | Data Quality, Data Integration |
-| Person 4 | Rachel Tseng | Findings, Future Work |
-| Everyone | All members | Challenges, Individual Contributions |
+| Name | Assigned Sections |
+|---|---|
+| Jodi Domingo | Summary, Data Cleaning |
+| Deeya Patel | Data Profile, Reproducing |
+| Saint Luan | Data Quality, Data Integration |
+| Rachel Tseng | Findings, Future Work |
+| Everyone | Challenges, Individual Contributions |
 
 ## Research Question
 
