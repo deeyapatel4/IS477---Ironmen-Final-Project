@@ -789,11 +789,14 @@ These values provide reference points for identifying potential differences in r
 
 ### Person 4
 
-**Name:** __________
+**Name:** Rachel Tseng
 
 **Project Responsibilities and Contributions:**
 
-[Insert individual contributions]
+- I reviewed the datasets and made sure the artwork’s categories represented the exhibition accurately across the decades.
+- Interpreted artist representation and artist birth period results and created visualizations for these results.
+- Assessed the historical exhibition coverage and limitations that could affect the interpretation of results.
+- Identified different and new opportunities for data collection, ways to improve classification, and future research.
 
 **Final Report Contributions:** Findings, Future Work, Challenges, and final report review.
 
