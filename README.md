@@ -470,27 +470,15 @@ I analyzed the dataset on the representation of artwork and artists of the Art I
 *Figure 1. Artwork category representation across documented exhibitions.*
 
 Prints (24.9%), photographs (23.4%), drawing and watercolor (21.3%), textile (9.7%), and painting (4.3%) were the most represented artwork categories.
-Artwork
-Relationship Count
-Percentage
-Print
-1,602
-24.90%
-Photograph
-1,501
-23.33%
-Drawing and Watercolor
-1,371
-21.31%
-Textile
-625
-9.72%
-Painting
-278
-4.32%
-Other
-1,056
-16.41%
+
+| Artwork Category | Relationship Count | Percentage |
+|---|---:|---:|
+| Print | 1,602 | 24.90% |
+| Photograph | 1,501 | 23.33% |
+| Drawing and Watercolor | 1,371 | 21.31% |
+| Textile | 625 | 9.72% |
+| Painting | 278 | 4.32% |
+| Other | 1,056 | 16.41% |
 
 The top three artwork categories (prints, photographs, and drawings and watercolors) made up 69.55% of the analyzed artwork relationships.
 
