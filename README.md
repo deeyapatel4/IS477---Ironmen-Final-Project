@@ -299,6 +299,76 @@ Supporting files:
 - [Accuracy Comparisons](results/accuracy_comparisons.csv)
 - [Post-Integration Quality Results](results/post_integration_quality.txt)
 
+Name: Rachel Tseng
+Sections: Findings and Future Work
+Findings
+I analyzed the dataset on the representation of artwork and artists of the Art Institute of Chicago. There were missing start dates and exhibitions found after December 7, 2026. This analysis resulted in 6,433 relationships between exhibitions and artwork throughout the 179 exhibitions. There were specifically 6,309 artist relationships and 1,550 agents matched relationships.
+Artwork Category Representation
+Prints (24.9%), photographs (23.4%), drawing and watercolor (21.3%), textile (9.7%), and painting (4.3%) were the most represented artwork categories.
+Artwork
+Relationship Count
+Percentage
+Print
+1,602
+24.90%
+Photograph
+1,501
+23.33%
+Drawing and Watercolor
+1,371
+21.31%
+Textile
+625
+9.72%
+Painting
+278
+4.32%
+Other
+1,056
+16.41%
+
+The top three artwork categories (prints, photographs, and drawings and watercolors) made up 69.55% of the analyzed artwork relationships.
+Figure 1: Artwork Category Representation
+results/figures/01_artwork_categories.png
+Artwork Representation Across Decades
+When analyzing between the different decades, there were comparisons and differences revealed. Prints were about 43.3% of the artworks relationships in the 2000s, but this decreased to about 27.1% in the 2010s. This decreased even more to about 15.5% in the 2020s. Photographs increased from 0.9% (2000s) to 26.1% (2010s) to 27.2% (2020s). Drawings and watercolors was more variant with 24.3% (2000s) to 15.8% (2010s) to 33.9% (2020s).
+This shows the representation across decades that there are certain trends with specific artwork categories like decreases in prints and increases of photographs representation throughout the decades. But this doesn’t exactly establish that intentionally changed its exhibition priorities.
+Figure 2: Artwork Categories Across Decades
+results/figures/02_artwork_categories_by_decade.png
+Artist Representation
+The 2010s was the decade that had the most unique matched agents with 962. The 2020s had 608 and the 2000s had 239. Through analysis, we noticed that earlier decades had less matched agents than the later decades. We decided, however, that agent records represents individuals and organizations so the counts shouldn’t be interpreted as numbers of individuals artists.
+Figure 3: Artist Representation Across Decades
+results/figures/03_artists_by_decade.png
+Artist Birth Periods
+The analysis on the birth periods had 1,266 unique individual artists with birth years available in the data set. Out of the 1,266, 36.9% or 468 artists were born between 1900 and 1949. 20.3% or 257 artists were born between 1850 and 1899. Integrating the agents dataset allows results of biographical information separate from information that could be found from the exhibition and artwork records.
+Figure 4: Artist Birth Periods
+results/figures/04_artist_birth_periods.png
+Exhibition Coverage and Interpretation
+Out of 985 exhibitions collected, only 18.17% or 179 exhibitions had matched artworks. This was different across decades. It seemed to have increased through time with 9.36% (2000s), 31.75% (2010s), and 39.56% (2020s). These influence the number and types of artworks and artists that can be used for analysis. These findings show the difference in representation across the exhibitions but because the data coverage is incomplete, this cannot be said for certain.
+Figure 5: Exhibition Data Coverage
+results/figures/05_exhibition_coverage.png
+Supporting files:
+results/analysis/analysis_summary.txt
+results/analysis/artwork_category_counts.csv
+results/analysis/artwork_categories_by_decade.csv
+results/analysis/artwork_percentages_by_decade.csv
+results/analysis/artists_by_decade.csv
+results/analysis/artist_birth_periods.csv
+results/analysis/exhibition_coverage_by_decade.csv
+Future Work
+Expanding Exhibition Coverage
+A big limitation and challenge was that there were many artwork identifiers missing. We only had 180 out of the 1,000 collected exhibitions available, which limited the analysis we could perform. Future research we would like to do is collect exhibition records to analyze through exhibition catalogs, archives, or other museum documentations and records. This, however, doesn’t eliminate coverage bias so we would want to investigate why some exhibitions in the dataset don’t have artwork references and how to eliminate that factor.
+Incorporating More Data Sources
+The different datasets that we used came from the same museum API. This was helpful because they all had information that connected well and were complementary, because they share the same institutional source. Despite this, there could be external artists bias or information that is missing. Incorporating different data sources will ensure that data covers all aspects. An addition of sources could provide more information that we are currently missing from the dataset like biographical information, classifications, and more context to the data. 
+Improving Artwork Classification
+We used a lot of different broad artwork types because most of the artworks (about 65%) didn’t have much information. This helped us categorize the types but forced us to lose information and details of the artist and historical styles. For the future, we would like to develop a better and more documented classification mapping that connects the classifications to the artistic categories. This would be based on information like already established terminology, rules, and subject expertise. 
+Improving Artist Biographical Information
+
+The dataset contains a lot of missing birth and death years. Like mentioned in the suggestion for future work of incorporating more data sources, with more datasets would lead to more information to fill the missing gaps. More information should be accompanied by source attribution and appropriate quality checks. There should also be a distinction between the original data information and the new information so there isn’t confusion for users on where data is coming more. With more information in a biographical dataset would give a better analysis of the artist generations and historical characteristics.
+Addressing Bias
+Throughout our project, we found a few differences in the exhibition coverage across decades. Earlier decades had less matched exhibition-artwork relationships than the later decades. These differences had variations in factors like documentation and acquisition practices. We didn’t address the bias and causes of these differences throughout our project. Another section we could add in future work could be investigations of these differences. We would see the relationship between exhibitions dates and completeness of metadata. Another option could also be sensitive analysis to see if there are patterns that are different for periods with more similar coverage. This would help distinguish patterns from the records from patterns that may be influenced by missing information.
+Expanding Accuracy Assessment
+We compared 20 records and 110 fields in this project against the museum API. We found that all of the sampled fields matched. Some future work that we could do is increasing sample size, looking at different fields, and comparing records with other sources. This would allow us to analyze the accuracy of the acquisition process and reliability of the metadata.
 
 ---
 
@@ -522,7 +592,18 @@ Supporting files:
 
 **Rachel Tseng**
 
-[Insert completed Future Work]
+### Expanding Exhibition Coverage
+A big limitation and challenge was that there were many artwork identifiers missing. We only had 180 out of the 1,000 collected exhibitions available, which limited the analysis we could perform. Future research we would like to do is collect exhibition records to analyze through exhibition catalogs, archives, or other museum documentations and records. This, however, doesn’t eliminate coverage bias so we would want to investigate why some exhibitions in the dataset don’t have artwork references and how to eliminate that factor.
+### Incorporating More Data Sources
+The different datasets that we used came from the same museum API. This was helpful because they all had information that connected well and were complementary, because they share the same institutional source. Despite this, there could be external artists bias or information that is missing. Incorporating different data sources will ensure that data covers all aspects. An addition of sources could provide more information that we are currently missing from the dataset like biographical information, classifications, and more context to the data. 
+### Improving Artwork Classification
+We used a lot of different broad artwork types because most of the artworks (about 65%) didn’t have much information. This helped us categorize the types but forced us to lose information and details of the artist and historical styles. For the future, we would like to develop a better and more documented classification mapping that connects the classifications to the artistic categories. This would be based on information like already established terminology, rules, and subject expertise. 
+### Improving Artist Biographical Information
+The dataset contains a lot of missing birth and death years. Like mentioned in the suggestion for future work of incorporating more data sources, with more datasets would lead to more information to fill the missing gaps. More information should be accompanied by source attribution and appropriate quality checks. There should also be a distinction between the original data information and the new information so there isn’t confusion for users on where data is coming more. With more information in a biographical dataset would give a better analysis of the artist generations and historical characteristics.
+### Addressing Bias
+Throughout our project, we found a few differences in the exhibition coverage across decades. Earlier decades had less matched exhibition-artwork relationships than the later decades. These differences had variations in factors like documentation and acquisition practices. We didn’t address the bias and causes of these differences throughout our project. Another section we could add in future work could be investigations of these differences. We would see the relationship between exhibitions dates and completeness of metadata. Another option could also be sensitive analysis to see if there are patterns that are different for periods with more similar coverage. This would help distinguish patterns from the records from patterns that may be influenced by missing information.
+### Expanding Accuracy Assessment
+We compared 20 records and 110 fields in this project against the museum API. We found that all of the sampled fields matched. Some future work that we could do is increasing sample size, looking at different fields, and comparing records with other sources. This would allow us to analyze the accuracy of the acquisition process and reliability of the metadata.
 
 ---
 
